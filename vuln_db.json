@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1795807075",
+  "generated_at": "unix:1795972778",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -32091,6 +32091,28 @@
           "change_type": "Added"
         }
       ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0619",
+      "package": "hipstr",
+      "title": "`Local` (`Rc`) backed strings and byte strings are `Send`, allowing data races",
+      "date": "2026-10-14",
+      "patched_versions": [
+        ">= 0.8.1"
+      ],
+      "commit_sha": "6cfd1f5801e05e5382e47d20443fabafa4b9b0c3",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0620",
+      "package": "curve25519-dalek",
+      "title": "Scalar Multiplication Arithmetic Bug in AVX-512 Backend",
+      "date": "2026-11-29",
+      "patched_versions": [
+        ">= 5.1.0"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
     }
   ]
 }
