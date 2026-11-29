@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1795972778",
+  "generated_at": "unix:1795995080",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -32113,6 +32113,460 @@
       ],
       "commit_sha": null,
       "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0621",
+      "package": "sad-rsa",
+      "title": "Panic in RSASSA-PSS verification with automatic salt length on small public keys",
+      "date": "2026-11-28",
+      "patched_versions": [
+        ">= 0.10.6"
+      ],
+      "commit_sha": "c358f23510804bfc45070198fa65f9b1fcdc1a4d",
+      "vulnerable_symbols": [
+        {
+          "file": "marvin-toolkit/harness/main.rs",
+          "function": "sad_rsa::marvin_toolkit::harness::main::main",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/algorithms/pad.rs",
+          "function": "sad_rsa::algorithms::pad::copy_be_padded",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/algorithms/pad.rs",
+          "function": "sad_rsa::algorithms::pad::left_pad",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/algorithms/pad.rs",
+          "function": "sad_rsa::algorithms::pad::left_pad_zeroizing",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/algorithms/pad.rs",
+          "function": "sad_rsa::algorithms::pad::uint_to_be_pad",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pad.rs",
+          "function": "sad_rsa::algorithms::pad::uint_to_zeroizing_be_pad",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::ct_left_align",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::decrypt_inner",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::derive_kdk",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::irprf",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::pkcs1v15_encrypt_unpad",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::select_alternative_length",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pss.rs",
+          "function": "sad_rsa::algorithms::pss::emsa_pss_encoded_message",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/algorithms/pss.rs",
+          "function": "sad_rsa::algorithms::pss::emsa_pss_verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pss.rs",
+          "function": "sad_rsa::algorithms::pss::emsa_pss_verify_digest",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pss.rs",
+          "function": "sad_rsa::algorithms::pss::emsa_pss_verify_pre",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/rsa.rs",
+          "function": "sad_rsa::algorithms::rsa::blind",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/rsa.rs",
+          "function": "sad_rsa::algorithms::rsa::rsa_decrypt",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/rsa.rs",
+          "function": "sad_rsa::algorithms::rsa::signature_representative",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/encoding.rs",
+          "function": "sad_rsa::encoding::RsaPrivateKey::to_pkcs1_der",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::crt_coefficient",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::from_components",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::from_p_q",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::from_primes",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::new_with_exp",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::new_with_exp_unchecked",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::precompute",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::validate",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15.rs",
+          "function": "sad_rsa::pkcs1v15::Pkcs1v15Sign::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15.rs",
+          "function": "sad_rsa::pkcs1v15::decrypt",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15.rs",
+          "function": "sad_rsa::pkcs1v15::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15/signature.rs",
+          "function": "sad_rsa::pkcs1v15::signature::Box::from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15/signature.rs",
+          "function": "sad_rsa::pkcs1v15::signature::Signature::try_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15/verifying_key.rs",
+          "function": "sad_rsa::pkcs1v15::verifying_key::VerifyingKey::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15/verifying_key.rs",
+          "function": "sad_rsa::pkcs1v15::verifying_key::VerifyingKey::verify_digest",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15/verifying_key.rs",
+          "function": "sad_rsa::pkcs1v15::verifying_key::VerifyingKey::verify_prehash",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss.rs",
+          "function": "sad_rsa::pss::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss.rs",
+          "function": "sad_rsa::pss::verify_digest",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss/signature.rs",
+          "function": "sad_rsa::pss::signature::Box::from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss/signature.rs",
+          "function": "sad_rsa::pss::signature::Signature::try_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss/verifying_key.rs",
+          "function": "sad_rsa::pss::verifying_key::VerifyingKey::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss/verifying_key.rs",
+          "function": "sad_rsa::pss::verifying_key::VerifyingKey::verify_digest",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss/verifying_key.rs",
+          "function": "sad_rsa::pss::verifying_key::VerifyingKey::verify_prehash",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0622",
+      "package": "sad-rsa",
+      "title": "Timing side channel in RSA decryption: time depends on the leading zero bytes of the decrypted value",
+      "date": "2026-11-28",
+      "patched_versions": [
+        ">= 0.10.6"
+      ],
+      "commit_sha": "c358f23510804bfc45070198fa65f9b1fcdc1a4d",
+      "vulnerable_symbols": [
+        {
+          "file": "marvin-toolkit/harness/main.rs",
+          "function": "sad_rsa::marvin_toolkit::harness::main::main",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/algorithms/pad.rs",
+          "function": "sad_rsa::algorithms::pad::copy_be_padded",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/algorithms/pad.rs",
+          "function": "sad_rsa::algorithms::pad::left_pad",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/algorithms/pad.rs",
+          "function": "sad_rsa::algorithms::pad::left_pad_zeroizing",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/algorithms/pad.rs",
+          "function": "sad_rsa::algorithms::pad::uint_to_be_pad",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pad.rs",
+          "function": "sad_rsa::algorithms::pad::uint_to_zeroizing_be_pad",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::ct_left_align",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::decrypt_inner",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::derive_kdk",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::irprf",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::pkcs1v15_encrypt_unpad",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pkcs1v15.rs",
+          "function": "sad_rsa::algorithms::pkcs1v15::select_alternative_length",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pss.rs",
+          "function": "sad_rsa::algorithms::pss::emsa_pss_encoded_message",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/algorithms/pss.rs",
+          "function": "sad_rsa::algorithms::pss::emsa_pss_verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pss.rs",
+          "function": "sad_rsa::algorithms::pss::emsa_pss_verify_digest",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/pss.rs",
+          "function": "sad_rsa::algorithms::pss::emsa_pss_verify_pre",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/rsa.rs",
+          "function": "sad_rsa::algorithms::rsa::blind",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/rsa.rs",
+          "function": "sad_rsa::algorithms::rsa::rsa_decrypt",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/algorithms/rsa.rs",
+          "function": "sad_rsa::algorithms::rsa::signature_representative",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/encoding.rs",
+          "function": "sad_rsa::encoding::RsaPrivateKey::to_pkcs1_der",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::crt_coefficient",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::from_components",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::from_p_q",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::from_primes",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::new_with_exp",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::new_with_exp_unchecked",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::precompute",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/key.rs",
+          "function": "sad_rsa::key::RsaPrivateKey::validate",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15.rs",
+          "function": "sad_rsa::pkcs1v15::Pkcs1v15Sign::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15.rs",
+          "function": "sad_rsa::pkcs1v15::decrypt",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15.rs",
+          "function": "sad_rsa::pkcs1v15::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15/signature.rs",
+          "function": "sad_rsa::pkcs1v15::signature::Box::from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15/signature.rs",
+          "function": "sad_rsa::pkcs1v15::signature::Signature::try_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15/verifying_key.rs",
+          "function": "sad_rsa::pkcs1v15::verifying_key::VerifyingKey::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15/verifying_key.rs",
+          "function": "sad_rsa::pkcs1v15::verifying_key::VerifyingKey::verify_digest",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pkcs1v15/verifying_key.rs",
+          "function": "sad_rsa::pkcs1v15::verifying_key::VerifyingKey::verify_prehash",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss.rs",
+          "function": "sad_rsa::pss::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss.rs",
+          "function": "sad_rsa::pss::verify_digest",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss/signature.rs",
+          "function": "sad_rsa::pss::signature::Box::from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss/signature.rs",
+          "function": "sad_rsa::pss::signature::Signature::try_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss/verifying_key.rs",
+          "function": "sad_rsa::pss::verifying_key::VerifyingKey::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss/verifying_key.rs",
+          "function": "sad_rsa::pss::verifying_key::VerifyingKey::verify_digest",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/pss/verifying_key.rs",
+          "function": "sad_rsa::pss::verifying_key::VerifyingKey::verify_prehash",
+          "change_type": "Modified"
+        }
+      ]
     }
   ]
 }
