@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1796188407",
+  "generated_at": "unix:1796277256",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -15836,6 +15836,15 @@
       "patched_versions": [
         ">= 0.1.2"
       ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2025-0174",
+      "package": "cargo-component",
+      "title": "cargo-component is unmaintained",
+      "date": "2025-08-26",
+      "patched_versions": [],
       "commit_sha": null,
       "vulnerable_symbols": []
     },
