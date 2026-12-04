@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1796277256",
+  "generated_at": "unix:1796366150",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -32661,6 +32661,17 @@
           "change_type": "Modified"
         }
       ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0628",
+      "package": "calamine",
+      "title": "calamine: crafted .xls / .xlsb / .ods files cause panics and unbounded allocations (DoS)",
+      "date": "2026-11-24",
+      "patched_versions": [
+        ">= 0.39.0"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
     }
   ]
 }
