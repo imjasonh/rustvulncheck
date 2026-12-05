@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1796366150",
+  "generated_at": "unix:1796443252",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -32672,6 +32672,1580 @@
       ],
       "commit_sha": null,
       "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0629",
+      "package": "wasmtime-wasi-http",
+      "title": "wasi-http p2: body writes past Content-Length fail but are still sent",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 36.0.24, < 37.0.0",
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "72d08f3f05eb0f15a2bc2a141ac0b5609f91f37f",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0630",
+      "package": "wasmtime-wasi-http",
+      "title": "wasi-http p3: guest can overflow host stack via nested BodyWithPrefix",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 51.0.1"
+      ],
+      "commit_sha": "f06455d77cd0657e8e31c87e6f9f6dff1d7cb7ba",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0631",
+      "package": "wasmtime-wasi-http",
+      "title": "wasmtime-wasi-http: Guest setting many header names can result in host panic in hyper",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 36.0.24, < 37.0.0",
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "7c96f614c504ff28a7d1de100c7601c625525382",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0632",
+      "package": "wasmtime-wasi-http",
+      "title": "wasi-http p3: guest body shorter than content-length can end without error",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "627775a4e159cc0afb4657665174d33f90bde2a2",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0633",
+      "package": "wasmtime",
+      "title": "Memory corruption when a non-exported module from a component is instantiated",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 36.0.24, < 37.0.0",
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "48d4de77e56d729ecf5a63991eb93550da54d761",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/runtime/component/matching.rs",
+          "function": "wasmtime::runtime::component::matching::TypeChecker::module",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/instance.rs",
+          "function": "wasmtime::runtime::instance::typecheck",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0634",
+      "package": "wasmtime",
+      "title": "Cranelift spillslot offsets wrap for very large function frames",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 36.0.24, < 37.0.0",
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "5463b7087eb24d12ca4486c8e11592fb7cf47546",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0635",
+      "package": "wasmtime",
+      "title": "Incorrect state on partial writes and cancellation can lead to a host-side panic",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4"
+      ],
+      "commit_sha": "cd2976506c4687c5e13b5dd5c03cc6cab6dda8a9",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/engine.rs",
+          "function": "wasmtime::engine::Engine::check_compatible_with_shared_flag",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::decrement_task_ref_count",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::default",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::delete_host_task",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::increment_task_ref_count",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::materialize_current_host_task_id",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::restore_next_switch_item",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::save_next_switch_item",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::set_switch_item",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::set_trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::trace_fiber_roots",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::GuestTask::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::GuestTask::ready_to_delete",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::GuestThread::new_explicit",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::handle_callback_code",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::stage_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::start_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::subtask_cancel",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::subtask_drop",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::thread_new_indirect",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::PreparedCall::acquire_task_id",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::PreparedCall::task_id",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StagedCall::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::cancel_guest_subtask_without_lowered_parameters",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::cleanup_thread",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::current_materialized_host_task",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::enter_guest_sync_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::exit_guest_sync_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::host_task_delete",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::suspend",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::TaskId::host_future_dropped",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Waitable::delete_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::prepare_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::Func::prepare_call_dynamic",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::TypedFunc::call_async_concurrent",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::TypedFunc::prepare_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::TypedFunc::start_call_concurrent",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/futures_and_streams.rs",
+          "function": "wasmtime::runtime::component::concurrent::futures_and_streams::StoreContextMut::set_consumer",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/task_group_hook.rs",
+          "function": "wasmtime::runtime::component::concurrent::task_group_hook::ConcurrentState::decrement_group_ref_count",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/func/options.rs",
+          "function": "wasmtime::runtime::component::func::options::LiftContext::consume_fuel_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/matching.rs",
+          "function": "wasmtime::runtime::component::matching::TypeChecker::module",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentStoreData::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentTaskState::set_trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentTaskState::trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreData::push_component_instance",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::component_trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::may_enter",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::set_trapped",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::trapped",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/externals/table.rs",
+          "function": "wasmtime::runtime::externals::table::Table::_grow",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/func.rs",
+          "function": "wasmtime::runtime::func::EntryStoreContext::enter_wasm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/anyref.rs",
+          "function": "wasmtime::runtime::gc::enabled::anyref::AnyRef::_as_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/anyref.rs",
+          "function": "wasmtime::runtime::gc::enabled::anyref::AnyRef::_as_struct",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/eqref.rs",
+          "function": "wasmtime::runtime::gc::enabled::eqref::EqRef::_as_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/eqref.rs",
+          "function": "wasmtime::runtime::gc::enabled::eqref::EqRef::_as_struct",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/rooting.rs",
+          "function": "wasmtime::runtime::gc::enabled::rooting::Rooted::from_gc_root_index",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/rooting.rs",
+          "function": "wasmtime::runtime::gc::enabled::rooting::Rooted::try_alias_lifo_root_for_downcast",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/instance.rs",
+          "function": "wasmtime::runtime::instance::typecheck",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/component.rs",
+          "function": "wasmtime::runtime::vm::component::ComponentInstance::enter_host_from_wasm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow_check",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow_unchecked",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::enter_host_from_wasm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/libcalls.rs",
+          "function": "wasmtime::runtime::vm::libcalls::TableGrowResult::into_abi",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/libcalls.rs",
+          "function": "wasmtime::runtime::vm::libcalls::table_grow",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow_check",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow_unchecked",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::Result::maybe_catch_unwind",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::catch_unwind_and_record_trap",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::with_call_hooks",
+          "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0636",
+      "package": "wasmtime",
+      "title": "Call hook error in table.grow: null in non-nullable table segfaults host",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "db6640a32319ccc9545753eef71940224164f290",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/runtime/externals/table.rs",
+          "function": "wasmtime::runtime::externals::table::Table::_grow",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/component.rs",
+          "function": "wasmtime::runtime::vm::component::ComponentInstance::enter_host_from_wasm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow_check",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow_unchecked",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::enter_host_from_wasm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/libcalls.rs",
+          "function": "wasmtime::runtime::vm::libcalls::TableGrowResult::into_abi",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/libcalls.rs",
+          "function": "wasmtime::runtime::vm::libcalls::table_grow",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow_check",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow_unchecked",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::Result::maybe_catch_unwind",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::catch_unwind_and_record_trap",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::with_call_hooks",
+          "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0637",
+      "package": "wasmtime",
+      "title": "Cranelift: various jump offsets could overflow at extreme ends of ranges.",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 36.0.24, < 37.0.0",
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "5ecf29854ad6711efc7893af82f3c86daebfb017",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0638",
+      "package": "wasmtime",
+      "title": "Fuel amplification: Cranelift LICM can cause execution time superlinear in fuel use",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 36.0.24, < 37.0.0",
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "df2f54e27a4981aa438b4e0aab0bb8759048f73d",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/engine.rs",
+          "function": "wasmtime::engine::Engine::check_compatible_with_shared_flag",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0639",
+      "package": "wasmtime",
+      "title": "Wasm bulk memory operations (`memory.copy`, `memory.fill`) lack Spectre guards",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 36.0.24, < 37.0.0",
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "6a523e52ec8c14b5dfe1c131f4fb364aab86daae",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0640",
+      "package": "wasmtime",
+      "title": "Invalid roots returned from struct/array downcasts on `OwnedRooted`/`ManuallyRooted`",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 36.0.24, < 37.0.0",
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "b587acaa348ff94741a467eaa8e59506bb588862",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/anyref.rs",
+          "function": "wasmtime::runtime::gc::enabled::anyref::AnyRef::_as_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/anyref.rs",
+          "function": "wasmtime::runtime::gc::enabled::anyref::AnyRef::_as_eqref",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/anyref.rs",
+          "function": "wasmtime::runtime::gc::enabled::anyref::AnyRef::_as_struct",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/eqref.rs",
+          "function": "wasmtime::runtime::gc::enabled::eqref::EqRef::_as_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/eqref.rs",
+          "function": "wasmtime::runtime::gc::enabled::eqref::EqRef::_as_struct",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/rooting.rs",
+          "function": "wasmtime::runtime::gc::enabled::rooting::Rooted::from_gc_root_index",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/unrooted.rs",
+          "function": "wasmtime::runtime::gc::enabled::unrooted::Unrooted::as_eqref",
+          "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0641",
+      "package": "wasmtime",
+      "title": "Stale exit FP in resource.drop lets guest segfault host via call hooks",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "873da82f1162208a4f090b7558297709f488edac",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0642",
+      "package": "wasmtime",
+      "title": "Stale stack limit on cross-thread re-entry allows guest to overflow stack",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 36.0.24, < 37.0.0",
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "2c2bf8e5a40d6052dc0a58e8821d82aecf339800",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/runtime/func.rs",
+          "function": "wasmtime::runtime::func::EntryStoreContext::enter_wasm",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0643",
+      "package": "wasmtime",
+      "title": "Guest can panic host after a host resource destructor swallows a trap",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "518cc6a53ff023d867b261d0712939f2df8a493c",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::default",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::materialize_current_host_task_id",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::set_trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::take_fibers_and_futures",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::trace_fiber_roots",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreContextMut::poll_until",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::current_materialized_host_task",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::prepare_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentStoreData::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentTaskState::set_trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentTaskState::trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::component_trapped",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::set_trapped",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::Result::maybe_catch_unwind",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0644",
+      "package": "wasmtime",
+      "title": "Guest-triggered host abort from component-model async internal errors",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 50.0.4"
+      ],
+      "commit_sha": "cd2976506c4687c5e13b5dd5c03cc6cab6dda8a9",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/engine.rs",
+          "function": "wasmtime::engine::Engine::check_compatible_with_shared_flag",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::decrement_task_ref_count",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::default",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::delete_host_task",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::increment_task_ref_count",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::materialize_current_host_task_id",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::restore_next_switch_item",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::save_next_switch_item",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::set_switch_item",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::set_trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::trace_fiber_roots",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::GuestTask::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::GuestTask::ready_to_delete",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::GuestThread::new_explicit",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::handle_callback_code",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::stage_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::start_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::subtask_cancel",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::subtask_drop",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::thread_new_indirect",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::PreparedCall::acquire_task_id",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::PreparedCall::task_id",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StagedCall::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::cancel_guest_subtask_without_lowered_parameters",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::cleanup_thread",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::current_materialized_host_task",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::enter_guest_sync_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::exit_guest_sync_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::host_task_delete",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::suspend",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::TaskId::host_future_dropped",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Waitable::delete_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::prepare_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::Func::prepare_call_dynamic",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::TypedFunc::call_async_concurrent",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::TypedFunc::prepare_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::TypedFunc::start_call_concurrent",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/futures_and_streams.rs",
+          "function": "wasmtime::runtime::component::concurrent::futures_and_streams::StoreContextMut::set_consumer",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/task_group_hook.rs",
+          "function": "wasmtime::runtime::component::concurrent::task_group_hook::ConcurrentState::decrement_group_ref_count",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/func/options.rs",
+          "function": "wasmtime::runtime::component::func::options::LiftContext::consume_fuel_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/matching.rs",
+          "function": "wasmtime::runtime::component::matching::TypeChecker::module",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentStoreData::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentTaskState::set_trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentTaskState::trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreData::push_component_instance",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::component_trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::may_enter",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::set_trapped",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::trapped",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/externals/table.rs",
+          "function": "wasmtime::runtime::externals::table::Table::_grow",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/func.rs",
+          "function": "wasmtime::runtime::func::EntryStoreContext::enter_wasm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/anyref.rs",
+          "function": "wasmtime::runtime::gc::enabled::anyref::AnyRef::_as_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/anyref.rs",
+          "function": "wasmtime::runtime::gc::enabled::anyref::AnyRef::_as_struct",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/eqref.rs",
+          "function": "wasmtime::runtime::gc::enabled::eqref::EqRef::_as_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/eqref.rs",
+          "function": "wasmtime::runtime::gc::enabled::eqref::EqRef::_as_struct",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/rooting.rs",
+          "function": "wasmtime::runtime::gc::enabled::rooting::Rooted::from_gc_root_index",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/rooting.rs",
+          "function": "wasmtime::runtime::gc::enabled::rooting::Rooted::try_alias_lifo_root_for_downcast",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/instance.rs",
+          "function": "wasmtime::runtime::instance::typecheck",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/component.rs",
+          "function": "wasmtime::runtime::vm::component::ComponentInstance::enter_host_from_wasm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow_check",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow_unchecked",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::enter_host_from_wasm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/libcalls.rs",
+          "function": "wasmtime::runtime::vm::libcalls::TableGrowResult::into_abi",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/libcalls.rs",
+          "function": "wasmtime::runtime::vm::libcalls::table_grow",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow_check",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow_unchecked",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::Result::maybe_catch_unwind",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::catch_unwind_and_record_trap",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::with_call_hooks",
+          "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0645",
+      "package": "wasmtime",
+      "title": "Dangling TLS store pointer when unknown async import stub drops a resource",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 51.0.1"
+      ],
+      "commit_sha": "e81032f285c55d0087523b52cf0ed6775b74547e",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/runtime/component/linker.rs",
+          "function": "wasmtime::runtime::component::linker::drop_val",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/resources/any.rs",
+          "function": "wasmtime::runtime::component::resources::any::ResourceAny::drop_borrow",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/resources/any.rs",
+          "function": "wasmtime::runtime::component::resources::any::ResourceAny::resource_drop_in_guest_call",
+          "change_type": "Deleted"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0646",
+      "package": "wasmtime",
+      "title": "Component self-instantiation with resources may lead to runtime panics",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 36.0.24, < 37.0.0",
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "bf74f2028c5e7ae0012296ed6c1bfb60117ede7f",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0647",
+      "package": "wasmtime",
+      "title": "Panic from reusing subtask id from canceled task",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4"
+      ],
+      "commit_sha": "cd2976506c4687c5e13b5dd5c03cc6cab6dda8a9",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/engine.rs",
+          "function": "wasmtime::engine::Engine::check_compatible_with_shared_flag",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::decrement_task_ref_count",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::default",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::delete_host_task",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::increment_task_ref_count",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::materialize_current_host_task_id",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::restore_next_switch_item",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::save_next_switch_item",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::set_switch_item",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::set_trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::trace_fiber_roots",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::ConcurrentState::trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::GuestTask::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::GuestTask::ready_to_delete",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::GuestThread::new_explicit",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::handle_callback_code",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::stage_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::start_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::subtask_cancel",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::subtask_drop",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Instance::thread_new_indirect",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::PreparedCall::acquire_task_id",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::PreparedCall::task_id",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StagedCall::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::cancel_guest_subtask_without_lowered_parameters",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::cleanup_thread",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::current_materialized_host_task",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::enter_guest_sync_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::exit_guest_sync_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::host_task_delete",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::StoreOpaque::suspend",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::TaskId::host_future_dropped",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::Waitable::delete_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent.rs",
+          "function": "wasmtime::runtime::component::concurrent::prepare_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::Func::prepare_call_dynamic",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::TypedFunc::call_async_concurrent",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::TypedFunc::prepare_call",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/func.rs",
+          "function": "wasmtime::runtime::component::concurrent::func::TypedFunc::start_call_concurrent",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/futures_and_streams.rs",
+          "function": "wasmtime::runtime::component::concurrent::futures_and_streams::StoreContextMut::set_consumer",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/concurrent/task_group_hook.rs",
+          "function": "wasmtime::runtime::component::concurrent::task_group_hook::ConcurrentState::decrement_group_ref_count",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/func/options.rs",
+          "function": "wasmtime::runtime::component::func::options::LiftContext::consume_fuel_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/matching.rs",
+          "function": "wasmtime::runtime::component::matching::TypeChecker::module",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentStoreData::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentTaskState::set_trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::ComponentTaskState::trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreData::push_component_instance",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::component_trapped",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::may_enter",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::set_trapped",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/component/store.rs",
+          "function": "wasmtime::runtime::component::store::StoreOpaque::trapped",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/externals/table.rs",
+          "function": "wasmtime::runtime::externals::table::Table::_grow",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/func.rs",
+          "function": "wasmtime::runtime::func::EntryStoreContext::enter_wasm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/anyref.rs",
+          "function": "wasmtime::runtime::gc::enabled::anyref::AnyRef::_as_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/anyref.rs",
+          "function": "wasmtime::runtime::gc::enabled::anyref::AnyRef::_as_struct",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/eqref.rs",
+          "function": "wasmtime::runtime::gc::enabled::eqref::EqRef::_as_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/eqref.rs",
+          "function": "wasmtime::runtime::gc::enabled::eqref::EqRef::_as_struct",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/rooting.rs",
+          "function": "wasmtime::runtime::gc::enabled::rooting::Rooted::from_gc_root_index",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/gc/enabled/rooting.rs",
+          "function": "wasmtime::runtime::gc::enabled::rooting::Rooted::try_alias_lifo_root_for_downcast",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/instance.rs",
+          "function": "wasmtime::runtime::instance::typecheck",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/component.rs",
+          "function": "wasmtime::runtime::vm::component::ComponentInstance::enter_host_from_wasm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow_check",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::defined_table_grow_unchecked",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/instance.rs",
+          "function": "wasmtime::runtime::vm::instance::Instance::enter_host_from_wasm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/libcalls.rs",
+          "function": "wasmtime::runtime::vm::libcalls::TableGrowResult::into_abi",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/libcalls.rs",
+          "function": "wasmtime::runtime::vm::libcalls::table_grow",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow_check",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/table.rs",
+          "function": "wasmtime::runtime::vm::table::Table::grow_unchecked",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::Result::maybe_catch_unwind",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::catch_unwind_and_record_trap",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::with_call_hooks",
+          "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0648",
+      "package": "wasmtime",
+      "title": "Lists of zero-sized types consume no hostcall fuel; guest can stall host",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 36.0.24, < 37.0.0",
+        ">= 48.0.11, < 49.0.0",
+        ">= 50.0.4, < 51.0.0",
+        ">= 51.0.1"
+      ],
+      "commit_sha": "6901b2e4aaeb401d2432ca83151b447807005995",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/runtime/component/func/options.rs",
+          "function": "wasmtime::runtime::component::func::options::LiftContext::consume_fuel_array",
+          "change_type": "Modified"
+        }
+      ]
     }
   ]
 }
