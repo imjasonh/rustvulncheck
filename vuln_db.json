@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1796443252",
+  "generated_at": "unix:1796640380",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -34244,6 +34244,553 @@
           "file": "crates/wasmtime/src/runtime/component/func/options.rs",
           "function": "wasmtime::runtime::component::func::options::LiftContext::consume_fuel_array",
           "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "title": "Deserializing RawValue from Map skips JSON validation",
+      "date": "2026-12-06",
+      "patched_versions": [
+        ">= 1.0.157"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "title": "Parsing Value from untrusted input can overflow stack",
+      "date": "2026-12-06",
+      "patched_versions": [
+        ">= 1.0.157"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0652",
+      "package": "starship",
+      "title": "Starship Git status can trigger lazy fetching in an untrusted repository",
+      "date": "2026-12-06",
+      "patched_versions": [
+        ">= 1.28.0"
+      ],
+      "commit_sha": "b9432ccbf0b86e3be8598361c54450a4485e1aca",
+      "vulnerable_symbols": [
+        {
+          "file": "src/context/git_repo.rs",
+          "function": "starship::context::git_repo::GitRepo::exec_git_with_required_trust",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/context/mod.rs",
+          "function": "starship::context::Context::get_git_repo",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/git_metrics.rs",
+          "function": "starship::modules::git_metrics::count_lines",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/git_metrics.rs",
+          "function": "starship::modules::git_metrics::module",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/git_status.rs",
+          "function": "starship::modules::git_status::RepoStatus::set_ahead_behind_for_each_ref",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/modules/git_status.rs",
+          "function": "starship::modules::git_status::ahead_behind",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/git_status.rs",
+          "function": "starship::modules::git_status::ahead_behind_from_git",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/git_status.rs",
+          "function": "starship::modules::git_status::get_repo_status",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0653",
+      "package": "starship",
+      "title": "Starship Git commands bypass repository ownership checks",
+      "date": "2026-10-17",
+      "patched_versions": [
+        ">= 1.27.0"
+      ],
+      "commit_sha": "db847dd5915bd8804eee96af30c2fd851a238ca8",
+      "vulnerable_symbols": [
+        {
+          "file": "src/context/git_repo.rs",
+          "function": "starship::context::git_repo::GitRepo::exec_git",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/context/git_repo.rs",
+          "function": "starship::context::git_repo::GitRepo::exec_git_with_required_trust",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/context/git_repo.rs",
+          "function": "starship::context::git_repo::GitRepo::use_git_executable",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/context/git_repo.rs",
+          "function": "starship::context::git_repo::GitRepo::uses_reftables",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/context/mod.rs",
+          "function": "starship::context::Context::get_git_repo",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/git_branch.rs",
+          "function": "starship::modules::git_branch::get_branch_info_from_git",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/git_branch.rs",
+          "function": "starship::modules::git_branch::module",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/git_metrics.rs",
+          "function": "starship::modules::git_metrics::module",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/git_status.rs",
+          "function": "starship::modules::git_status::get_repo_status",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/git_status.rs",
+          "function": "starship::modules::git_status::uses_reftables",
+          "change_type": "Deleted"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0654",
+      "package": "starship",
+      "title": "Starship renders terminal controls from untrusted prompt text",
+      "date": "2026-12-06",
+      "patched_versions": [
+        ">= 1.28.0"
+      ],
+      "commit_sha": "34258e45f7e76d4080ddda0fbf7d393918fea67e",
+      "vulnerable_symbols": [
+        {
+          "file": "src/formatter/string_formatter.rs",
+          "function": "starship::formatter::string_formatter::StringFormatter::parse",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/formatter/string_formatter.rs",
+          "function": "starship::formatter::string_formatter::shell_prompt_escape",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/logger.rs",
+          "function": "starship::logger::StarshipLogger::log",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/git_status.rs",
+          "function": "starship::modules::git_status::module",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/painted.rs",
+          "function": "starship::painted::Painted::ansi_strings",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/painted.rs",
+          "function": "starship::painted::Painted::escaped_for",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/painted.rs",
+          "function": "starship::painted::paint_fill",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/painted.rs",
+          "function": "starship::painted::paint_line",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/print.rs",
+          "function": "starship::print::get_module",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/print.rs",
+          "function": "starship::print::get_prompt",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/segment.rs",
+          "function": "starship::segment::Segment::untrusted",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/segment.rs",
+          "function": "starship::segment::Segment::verbatim",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/escape.rs",
+          "function": "starship::utils::escape::escape_ascii",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/escape.rs",
+          "function": "starship::utils::escape::hyperlink_sequence_length",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/escape.rs",
+          "function": "starship::utils::escape::is_web_link_or_close",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/escape.rs",
+          "function": "starship::utils::escape::next_control",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/escape.rs",
+          "function": "starship::utils::escape::preserved_sequence_length",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/escape.rs",
+          "function": "starship::utils::escape::push_visible_control",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/escape.rs",
+          "function": "starship::utils::escape::sanitized",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/escape.rs",
+          "function": "starship::utils::escape::shell_prompt_escape",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/escape.rs",
+          "function": "starship::utils::escape::show_controls",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/escape.rs",
+          "function": "starship::utils::escape::styling_sequence_length",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/escape.rs",
+          "function": "starship::utils::escape::visible_controls",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/utils/mod.rs",
+          "function": "starship::utils::wrap_colorseq_for_shell",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0655",
+      "package": "starship",
+      "title": "Starship package metadata reads can consume unbounded memory",
+      "date": "2026-10-17",
+      "patched_versions": [
+        ">= 1.27.0"
+      ],
+      "commit_sha": "187e183ab6441abfb88f46349f03a504b7f64ee6",
+      "vulnerable_symbols": [
+        {
+          "file": "src/bug_report.rs",
+          "function": "starship::bug_report::get_shell_info",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/bug_report.rs",
+          "function": "starship::bug_report::get_starship_config",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/logger.rs",
+          "function": "starship::logger::StarshipLogger::default",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/logger.rs",
+          "function": "starship::logger::StarshipLogger::set_log_file_path",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/azure.rs",
+          "function": "starship::modules::azure::load_azure_profile",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/package.rs",
+          "function": "starship::modules::package::get_cargo_version",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/pulumi.rs",
+          "function": "starship::modules::pulumi::stack_name",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustupSettings::load",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::find_rust_toolchain_file",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/utils/mod.rs",
+          "function": "starship::utils::read_file",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0656",
+      "package": "starship",
+      "title": "Starship Rust module can execute a compiler path controlled by a project",
+      "date": "2026-12-06",
+      "patched_versions": [
+        ">= 1.28.0"
+      ],
+      "commit_sha": "cd5e59797665e41b650be3fa66cea15dcda9c3d0",
+      "vulnerable_symbols": [
+        {
+          "file": "src/context/mod.rs",
+          "function": "starship::context::Context::exec_cmd",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::CompilerInfo::new",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolchainInfo::compiler_info",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolchainInfo::default_host_triple",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolchainInfo::new",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolchainInfo::rustup_compiler_info",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolchainInfo::rustup_settings",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolchainInfo::selected_toolchain",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolchainInfo::toolchain_version",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolingEnvironmentInfo::get_env_toolchain_override",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolingEnvironmentInfo::get_rustc_verbose_version",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolingEnvironmentInfo::get_rustup_rustc_version",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolingEnvironmentInfo::get_rustup_settings",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustToolingEnvironmentInfo::new",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::RustupSettings::load",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::execute_rustc_version",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::execute_rustup_default",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::extract_toolchain_from_rustup_run_rustc_version",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::find_rust_toolchain_file",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::find_rustup",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::find_toolchain_dir",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::format_rust_release",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::format_rustc_version",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::format_rustc_version_verbose",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::get_module_numeric_version",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::get_module_version",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::get_toolchain_name",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::get_toolchain_version",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::get_version_from_toolchain_dir",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::is_multicall_rustup_proxy",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::is_valid_toolchain_name",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::module",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::parse_rustc_verbose_version",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::parse_toolchain_version_output",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::query_rustc",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::run_rustc_from_toolchain",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::rust_command",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::rustc_source",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::rustup_candidates",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::rustup_home",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/rust.rs",
+          "function": "starship::modules::rust::scan_man_page_rust_version",
+          "change_type": "Added"
         }
       ]
     }
