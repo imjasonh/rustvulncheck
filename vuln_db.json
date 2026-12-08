@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1796688723",
+  "generated_at": "unix:1796729467",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -34830,6 +34830,17 @@
           "change_type": "Modified"
         }
       ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "title": "Deserialization of `bool` in a map key can produce non-UTF-8 error message",
+      "date": "2026-12-06",
+      "patched_versions": [
+        ">= 1.0.156"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
     }
   ]
 }
