@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1796729467",
+  "generated_at": "unix:1796770096",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -34841,6 +34841,98 @@
       ],
       "commit_sha": null,
       "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0660",
+      "package": "datadog-opentelemetry",
+      "title": "datadog-opentelemetry: unbounded W3C tracestate parsing allows remote denial of service",
+      "date": "2026-08-28",
+      "patched_versions": [
+        ">= 0.3.3"
+      ],
+      "commit_sha": "77c5d185c71d0ea8103da0e6cf4cd50677ffacd2",
+      "vulnerable_symbols": [
+        {
+          "file": "datadog-opentelemetry/src/propagation/context.rs",
+          "function": "datadog_opentelemetry::propagation::context::InjectTraceState::additional_values",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/context.rs",
+          "function": "datadog_opentelemetry::propagation::context::InjectTraceState::from_header",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/context.rs",
+          "function": "datadog_opentelemetry::propagation::context::Tracestate::from_str",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/context.rs",
+          "function": "datadog_opentelemetry::propagation::context::Tracestate::valid_key",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/context.rs",
+          "function": "datadog_opentelemetry::propagation::context::Tracestate::valid_value",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/context.rs",
+          "function": "datadog_opentelemetry::propagation::context::decode_tag_value",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/context.rs",
+          "function": "datadog_opentelemetry::propagation::context::encode_tag_value",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/tracecontext.rs",
+          "function": "datadog_opentelemetry::propagation::tracecontext::InjectTraceState::additional_values",
+          "change_type": "Added"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/tracecontext.rs",
+          "function": "datadog_opentelemetry::propagation::tracecontext::InjectTraceState::from_header",
+          "change_type": "Added"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/tracecontext.rs",
+          "function": "datadog_opentelemetry::propagation::tracecontext::Tracestate::from_str",
+          "change_type": "Added"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/tracecontext.rs",
+          "function": "datadog_opentelemetry::propagation::tracecontext::Tracestate::valid_key",
+          "change_type": "Added"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/tracecontext.rs",
+          "function": "datadog_opentelemetry::propagation::tracecontext::Tracestate::valid_value",
+          "change_type": "Added"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/tracecontext.rs",
+          "function": "datadog_opentelemetry::propagation::tracecontext::decode_tag_value",
+          "change_type": "Added"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/tracecontext.rs",
+          "function": "datadog_opentelemetry::propagation::tracecontext::encode_tag_value",
+          "change_type": "Added"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/tracecontext.rs",
+          "function": "datadog_opentelemetry::propagation::tracecontext::extract",
+          "change_type": "Modified"
+        },
+        {
+          "file": "datadog-opentelemetry/src/propagation/tracecontext.rs",
+          "function": "datadog_opentelemetry::propagation::tracecontext::inject_tracestate",
+          "change_type": "Modified"
+        }
+      ]
     }
   ]
 }
