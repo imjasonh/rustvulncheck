@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1796640380",
+  "generated_at": "unix:1796688723",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -34791,6 +34791,43 @@
           "file": "src/modules/rust.rs",
           "function": "starship::modules::rust::scan_man_page_rust_version",
           "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0658",
+      "package": "compress-tools",
+      "title": "Archive extraction can write outside the destination through symlink entries",
+      "date": "2026-12-07",
+      "patched_versions": [
+        ">= 0.16.2"
+      ],
+      "commit_sha": "dba0a572e991623c3d011c8c665a642fdeceb5ca",
+      "vulnerable_symbols": [
+        {
+          "file": "src/lib.rs",
+          "function": "compress_tools::canonical_destination",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/lib.rs",
+          "function": "compress_tools::run_with_archive",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/lib.rs",
+          "function": "compress_tools::sanitize_destination_path",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/lib.rs",
+          "function": "compress_tools::strip_verbatim_prefix",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/lib.rs",
+          "function": "compress_tools::uncompress_archive_with_encoding",
+          "change_type": "Modified"
         }
       ]
     }
