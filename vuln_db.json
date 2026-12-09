@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1796770096",
+  "generated_at": "unix:1796857030",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -34930,6 +34930,23 @@
         {
           "file": "datadog-opentelemetry/src/propagation/tracecontext.rs",
           "function": "datadog_opentelemetry::propagation::tracecontext::inject_tracestate",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0661",
+      "package": "aws-smithy-json",
+      "title": "aws-smithy-json: uncontrolled recursion in unknown-key skip path allows remote denial of service",
+      "date": "2026-10-02",
+      "patched_versions": [
+        ">= 0.62.7"
+      ],
+      "commit_sha": "8f0882046c467981ba5b4fd91a10befa96bd262f",
+      "vulnerable_symbols": [
+        {
+          "file": "rust-runtime/aws-smithy-json/src/deserialize/token.rs",
+          "function": "aws_smithy_json::deserialize::token::skip_inner",
           "change_type": "Modified"
         }
       ]
