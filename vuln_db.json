@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1796857030",
+  "generated_at": "unix:1796900384",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -34950,6 +34950,223 @@
           "change_type": "Modified"
         }
       ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0662",
+      "package": "p521",
+      "title": "`p521` can potentially leak private keys used with digest/prehash signing APIs",
+      "date": "2026-12-09",
+      "patched_versions": [
+        ">= 0.14.1"
+      ],
+      "commit_sha": "a48f798f6ba4d523ee349c0bb0d496bb9dc6087a",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0663",
+      "package": "gotatun",
+      "title": "gotatun: oversized UDP datagram stops inbound processing on Windows",
+      "date": "2026-12-04",
+      "patched_versions": [
+        ">= 0.10.0"
+      ],
+      "commit_sha": "8a92ace3d482e579e20ca8e07efd60ef752fa0aa",
+      "vulnerable_symbols": [
+        {
+          "file": "gotatun/src/device/mod.rs",
+          "function": "gotatun::device::DeviceState::handle_incoming",
+          "change_type": "Modified"
+        },
+        {
+          "file": "gotatun/src/udp/buffer.rs",
+          "function": "gotatun::udp::buffer::BufferedUdpReceive::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "gotatun/src/udp/buffer.rs",
+          "function": "gotatun::udp::buffer::BufferedUdpReceive::recv_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "gotatun/src/udp/socket/windows.rs",
+          "function": "gotatun::udp::socket::windows::UdpSocket::recv_datagram",
+          "change_type": "Added"
+        },
+        {
+          "file": "gotatun/src/udp/socket/windows.rs",
+          "function": "gotatun::udp::socket::windows::UdpSocket::recv_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "gotatun/src/udp/socket/windows.rs",
+          "function": "gotatun::udp::socket::windows::gro::UdpSocket::recv_from",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0664",
+      "package": "ark-crypto-primitives",
+      "title": "`MultiPath::verify` accepts Merkle multi-proofs in which only the first opening is valid",
+      "date": "2026-12-09",
+      "patched_versions": [
+        "^0.5.1",
+        ">= 0.6.1"
+      ],
+      "commit_sha": "b2ce2069fe8aa080edefdf5b028104ca7bb52960",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0665",
+      "package": "lettre",
+      "title": "Path traversal in `FileTransport::read` allows reading emails outside of its directory",
+      "date": "2026-12-09",
+      "patched_versions": [
+        ">= 0.11.26"
+      ],
+      "commit_sha": "a7e5c9119315e1cde8a0bd0763fec0613afd00a9",
+      "vulnerable_symbols": [
+        {
+          "file": "src/transport/file/mod.rs",
+          "function": "lettre::transport::file::AsyncFileTransport::read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/transport/file/mod.rs",
+          "function": "lettre::transport::file::FileTransport::read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/transport/file/mod.rs",
+          "function": "lettre::transport::file::FileTransport::read_path",
+          "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0666",
+      "package": "lettre",
+      "title": "Quadratic conversion of line endings allows denial of service",
+      "date": "2026-12-09",
+      "patched_versions": [
+        ">= 0.11.26"
+      ],
+      "commit_sha": "77556cb3c355b15e0b85bc34a5dd257540aed738",
+      "vulnerable_symbols": [
+        {
+          "file": "src/message/body.rs",
+          "function": "lettre::message::body::MaybeString::encode_crlf",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/message/body.rs",
+          "function": "lettre::message::body::convert_to_crlf_line_endings",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/message/body.rs",
+          "function": "lettre::message::body::find_all_lf_char_indices",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/message/body.rs",
+          "function": "lettre::message::body::in_place_crlf_line_endings",
+          "change_type": "Deleted"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0667",
+      "package": "lettre",
+      "title": "Predictable MIME boundaries on `wasm32-unknown-unknown` allow MIME part injection",
+      "date": "2026-12-09",
+      "patched_versions": [
+        ">= 0.11.26"
+      ],
+      "commit_sha": "5fe0d818c17b0680139969720bfa40ec0885b8e8",
+      "vulnerable_symbols": [
+        {
+          "file": "src/message/mimebody.rs",
+          "function": "lettre::message::mimebody::make_boundary",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/message/mod.rs",
+          "function": "lettre::message::assert_random_seed",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/message/mod.rs",
+          "function": "lettre::message::make_message_id",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0668",
+      "package": "lettre",
+      "title": "CR and LF in custom header names allow header injection",
+      "date": "2026-12-09",
+      "patched_versions": [
+        ">= 0.11.26"
+      ],
+      "commit_sha": "5d9518476d5e8eb78bda82db7fad71302562d1eb",
+      "vulnerable_symbols": [
+        {
+          "file": "src/message/header/mod.rs",
+          "function": "lettre::message::header::HeaderName::new_from_ascii",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/message/header/mod.rs",
+          "function": "lettre::message::header::HeaderName::new_from_ascii_str",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/message/header/mod.rs",
+          "function": "lettre::message::header::is_ftext",
+          "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0669",
+      "package": "lettre",
+      "title": "Line breaks in SMTP command arguments allow SMTP command injection",
+      "date": "2026-12-09",
+      "patched_versions": [
+        ">= 0.11.26"
+      ],
+      "commit_sha": "7e8c6d78f9a7b2b1ba827a465638f4b0d3b60e82",
+      "vulnerable_symbols": [
+        {
+          "file": "src/transport/smtp/client/async_connection.rs",
+          "function": "lettre::transport::smtp::client::async_connection::AsyncSmtpConnection::command",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/transport/smtp/client/connection.rs",
+          "function": "lettre::transport::smtp::client::connection::SmtpConnection::command",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/transport/smtp/client/mod.rs",
+          "function": "lettre::transport::smtp::client::is_single_line",
+          "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0671",
+      "package": "static-alloc",
+      "title": "Bump as Allocator::shrink discards increased alignment requirement",
+      "date": "2026-12-02",
+      "patched_versions": [
+        ">= 0.4.1",
+        ">= 0.3.4, < 0.4.0"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
     }
   ]
 }
