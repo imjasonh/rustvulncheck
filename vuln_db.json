@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1796900384",
+  "generated_at": "unix:1797021388",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -35167,6 +35167,103 @@
       ],
       "commit_sha": null,
       "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0672",
+      "package": "oxml",
+      "title": "Denial of service through DTD entity references",
+      "date": "2026-12-08",
+      "patched_versions": [
+        ">= 0.0.21"
+      ],
+      "commit_sha": "c4aed31f05686867bf8034d36f08f5c85cea9a70",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/oxml/src/dtd.rs",
+          "function": "oxml::dtd::DtdParser::validate_attribute_default",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/oxml/src/dtd.rs",
+          "function": "oxml::dtd::check_att_value",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/oxml/src/dtd.rs",
+          "function": "oxml::dtd::check_default_reference",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/oxml/src/dtd.rs",
+          "function": "oxml::dtd::error_kind",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/oxml/src/dtd.rs",
+          "function": "oxml::dtd::internal_replacement",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/oxml/src/parser.rs",
+          "function": "oxml::parser::next_reference",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/oxml/src/serialise.rs",
+          "function": "oxml::serialise::Document::close_element",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/oxml/src/serialise.rs",
+          "function": "oxml::serialise::Document::open_element",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/oxml/src/serialise.rs",
+          "function": "oxml::serialise::Document::write_children",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/oxml/src/serialise.rs",
+          "function": "oxml::serialise::Document::write_element",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/oxml/src/serialise.rs",
+          "function": "oxml::serialise::Document::write_indented",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "crates/oxml/src/serialise.rs",
+          "function": "oxml::serialise::Document::write_node",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/oxml/src/serialise.rs",
+          "function": "oxml::serialise::Document::write_tree",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/oxml/src/serialise.rs",
+          "function": "oxml::serialise::Document::write_xml_with",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/oxml/src/serialise.rs",
+          "function": "oxml::serialise::Open::child_depth",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/oxml/src/serialise.rs",
+          "function": "oxml::serialise::Open::new",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/oxml/src/stream/scan.rs",
+          "function": "oxml::stream::scan::attributes",
+          "change_type": "Modified"
+        }
+      ]
     }
   ]
 }
