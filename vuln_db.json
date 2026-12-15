@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1797303684",
+  "generated_at": "unix:1797374363",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -35401,6 +35401,78 @@
       ],
       "commit_sha": "724647c8bf5e3cc19bc30040c9928ca48bf6b722",
       "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0682",
+      "package": "fips204",
+      "title": "Possible 32-bit overflow in ML-DSA verification; no triggering input known",
+      "date": "2026-12-13",
+      "patched_versions": [
+        ">= 0.5.1"
+      ],
+      "commit_sha": "b8fe6709a2ddd0e45890a3990c066c73d03cbe68",
+      "vulnerable_symbols": [
+        {
+          "file": "src/helpers.rs",
+          "function": "fips204::helpers::center_mod",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/helpers.rs",
+          "function": "fips204::helpers::full_reduce32",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/helpers.rs",
+          "function": "fips204::helpers::infinity_norm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/helpers.rs",
+          "function": "fips204::helpers::partial_reduce32",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/high_low.rs",
+          "function": "fips204::high_low::decompose",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/high_low.rs",
+          "function": "fips204::high_low::make_hint",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/ml_dsa.rs",
+          "function": "fips204::ml_dsa::key_gen_internal",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/ml_dsa.rs",
+          "function": "fips204::ml_dsa::partial_reduce_vec",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/ml_dsa.rs",
+          "function": "fips204::ml_dsa::private_to_public_key",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/ml_dsa.rs",
+          "function": "fips204::ml_dsa::sign_internal",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/ml_dsa.rs",
+          "function": "fips204::ml_dsa::verify_internal",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/ntt.rs",
+          "function": "fips204::ntt::inv_ntt",
+          "change_type": "Modified"
+        }
+      ]
     }
   ]
 }
