@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1797021388",
+  "generated_at": "unix:1797303684",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -35264,6 +35264,143 @@
           "change_type": "Modified"
         }
       ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0673",
+      "package": "slack-morphism",
+      "title": "Signature verification errors disclose the valid request HMAC",
+      "date": "2026-09-19",
+      "patched_versions": [
+        ">= 2.28.0"
+      ],
+      "commit_sha": "ac95d0d4539d0eac548a8db99c51c0c1ae832756",
+      "vulnerable_symbols": [
+        {
+          "file": "src/signature_verifier.rs",
+          "function": "slack_morphism::signature_verifier::SlackEventSignatureVerifier::verify_at_time",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/signature_verifier.rs",
+          "function": "slack_morphism::signature_verifier::SlackEventWrongSignatureError::fmt",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0674",
+      "package": "uu_split",
+      "title": "`split` can truncate a file swapped in after its input/output check",
+      "date": "2026-08-07",
+      "patched_versions": [
+        ">= 0.10.0"
+      ],
+      "commit_sha": "58040feb5c66fce588a7ffac299b3a23bd55cd81",
+      "vulnerable_symbols": [
+        {
+          "file": "src/uu/split/src/platform/mod.rs",
+          "function": "uu_split::uu::split::src::platform::instantiate_current_writer",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/uu/split/src/platform/mod.rs",
+          "function": "uu_split::uu::split::src::platform::paths_refer_to_same_file",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/uu/split/src/platform/unix.rs",
+          "function": "uu_split::uu::split::src::platform::unix::create_or_truncate_output_file",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/uu/split/src/platform/unix.rs",
+          "function": "uu_split::uu::split::src::platform::unix::input_and_output_refer_to_same_file",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/uu/split/src/platform/unix.rs",
+          "function": "uu_split::uu::split::src::platform::unix::instantiate_current_writer",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/uu/split/src/platform/unix.rs",
+          "function": "uu_split::uu::split::src::platform::unix::open_file_error",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/uu/split/src/platform/windows.rs",
+          "function": "uu_split::uu::split::src::platform::windows::create_or_truncate_output_file",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/uu/split/src/platform/windows.rs",
+          "function": "uu_split::uu::split::src::platform::windows::input_and_output_refer_to_same_file",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/uu/split/src/platform/windows.rs",
+          "function": "uu_split::uu::split::src::platform::windows::instantiate_current_writer",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/uu/split/src/platform/windows.rs",
+          "function": "uu_split::uu::split::src::platform::windows::open_file_error",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/uu/split/src/split.rs",
+          "function": "uu_split::uu::split::src::split::Settings::instantiate_current_writer",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0675",
+      "package": "ecdsa",
+      "title": "P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
+      "date": "2026-12-09",
+      "patched_versions": [
+        ">= 0.17.1"
+      ],
+      "commit_sha": "001f65dc271ec7a548638578874cfba68c732131",
+      "vulnerable_symbols": [
+        {
+          "file": "ecdsa/src/hazmat.rs",
+          "function": "ecdsa::hazmat::bits2scalar",
+          "change_type": "Added"
+        },
+        {
+          "file": "ecdsa/src/hazmat.rs",
+          "function": "ecdsa::hazmat::bits2uint",
+          "change_type": "Added"
+        },
+        {
+          "file": "ecdsa/src/hazmat.rs",
+          "function": "ecdsa::hazmat::sign_prehashed",
+          "change_type": "Modified"
+        },
+        {
+          "file": "ecdsa/src/hazmat.rs",
+          "function": "ecdsa::hazmat::verify_prehashed",
+          "change_type": "Modified"
+        },
+        {
+          "file": "ecdsa/src/recovery.rs",
+          "function": "ecdsa::recovery::VerifyingKey::recover_from_prehash",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0676",
+      "package": "s2n-quic",
+      "title": "Resource exhaustion via crafted QUIC frames",
+      "date": "2026-12-11",
+      "patched_versions": [
+        ">= 1.93.0"
+      ],
+      "commit_sha": "724647c8bf5e3cc19bc30040c9928ca48bf6b722",
+      "vulnerable_symbols": []
     }
   ]
 }
