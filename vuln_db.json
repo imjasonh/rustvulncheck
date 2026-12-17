@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1797374363",
+  "generated_at": "unix:1797471769",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -35473,6 +35473,17 @@
           "change_type": "Modified"
         }
       ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0685",
+      "package": "i_triangle",
+      "title": "`IntTriangle::set_neighbor` and `remove_neighbor` may write out of bounds",
+      "date": "2026-12-13",
+      "patched_versions": [
+        ">= 0.53.0"
+      ],
+      "commit_sha": "7c97a3f34ec671dab8e43ed67f379498ff733f92",
+      "vulnerable_symbols": []
     }
   ]
 }
