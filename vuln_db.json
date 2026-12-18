@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1797471769",
+  "generated_at": "unix:1797611749",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -35484,6 +35484,144 @@
       ],
       "commit_sha": "7c97a3f34ec671dab8e43ed67f379498ff733f92",
       "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0691",
+      "package": "wasmtime",
+      "title": "Nested Wasm entry on an async fiber gets a fresh stack limit, guest can abort host",
+      "date": "2026-12-17",
+      "patched_versions": [
+        ">= 36.0.25, < 37.0.0",
+        ">= 48.0.12, < 49.0.0",
+        ">= 50.0.5, < 51.0.0",
+        ">= 51.0.2"
+      ],
+      "commit_sha": "199bb12fc24c0db3aafa95d4bbe69477175eea6d",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/runtime/func.rs",
+          "function": "wasmtime::runtime::func::EntryStoreContext::enter_wasm",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0692",
+      "package": "wasmtime",
+      "title": "Winch: `table.copy`, `table.fill` and `table.init` desynchronise the native stack pointer, which can let a guest corrupt host memory",
+      "date": "2026-12-17",
+      "patched_versions": [
+        ">= 48.0.12, < 49.0.0",
+        ">= 50.0.5, < 51.0.0",
+        ">= 51.0.2"
+      ],
+      "commit_sha": "56813a9f2bd150a3928ca92e0329098b3ccc245a",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0693",
+      "package": "wasmtime",
+      "title": "GC on another thread misses Wasm stack roots and corrupts GC heap leading to host panic",
+      "date": "2026-12-17",
+      "patched_versions": [
+        ">= 36.0.25, < 37.0.0",
+        ">= 48.0.12, < 49.0.0",
+        ">= 50.0.5, < 51.0.0",
+        ">= 51.0.2"
+      ],
+      "commit_sha": "757ae243000ce65cd65dfb7bf2106e95535f0fb4",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/wasmtime/src/runtime/fiber.rs",
+          "function": "wasmtime::runtime::fiber::FiberResumeState::dispose",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/fiber.rs",
+          "function": "wasmtime::runtime::fiber::FiberResumeState::replace",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/fiber.rs",
+          "function": "wasmtime::runtime::fiber::PriorFiberResumeState::replace",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/fiber.rs",
+          "function": "wasmtime::runtime::fiber::make_fiber_unchecked",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/store/gc.rs",
+          "function": "wasmtime::runtime::store::gc::StoreOpaque::collect_and_maybe_grow_gc_heap",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/store/gc.rs",
+          "function": "wasmtime::runtime::store::gc::StoreOpaque::do_gc",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/store/gc.rs",
+          "function": "wasmtime::runtime::store::gc::StoreOpaque::grow_gc_heap",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/store/gc.rs",
+          "function": "wasmtime::runtime::store::gc::StoreOpaque::trace_roots",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/store/gc.rs",
+          "function": "wasmtime::runtime::store::gc::StoreOpaque::trace_wasm_stack_roots",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::CallThreadState::capture_backtrace",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::catch_traps",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers/backtrace.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::backtrace::Backtrace::activations",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers/backtrace.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::backtrace::Backtrace::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers/backtrace.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::backtrace::Backtrace::new_with_trap_state",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers/backtrace.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::backtrace::Backtrace::trace",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers/backtrace.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::backtrace::Backtrace::trace_with_trap_state",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/traphandlers/coredump_enabled.rs",
+          "function": "wasmtime::runtime::vm::traphandlers::coredump_enabled::CallThreadState::capture_coredump",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/wasmtime/src/runtime/vm/vmcontext.rs",
+          "function": "wasmtime::runtime::vm::vmcontext::VMStoreContext::default",
+          "change_type": "Modified"
+        }
+      ]
     }
   ]
 }
