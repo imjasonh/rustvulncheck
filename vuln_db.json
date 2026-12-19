@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1797611749",
+  "generated_at": "unix:1797693517",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -35619,6 +35619,23 @@
         {
           "file": "crates/wasmtime/src/runtime/vm/vmcontext.rs",
           "function": "wasmtime::runtime::vm::vmcontext::VMStoreContext::default",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0694",
+      "package": "ws_stream_tungstenite",
+      "title": "Stack overflow when the remote sends many messages without data",
+      "date": "2026-12-18",
+      "patched_versions": [
+        ">= 0.15.1"
+      ],
+      "commit_sha": "d23e5de30ee50fe9aecf443e1d458a64174d123e",
+      "vulnerable_symbols": [
+        {
+          "file": "src/tung_websocket.rs",
+          "function": "ws_stream_tungstenite::tung_websocket::TungWebSocket::poll_next",
           "change_type": "Modified"
         }
       ]
