@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1797693517",
+  "generated_at": "unix:1797895422",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -35636,6 +35636,133 @@
         {
           "file": "src/tung_websocket.rs",
           "function": "ws_stream_tungstenite::tung_websocket::TungWebSocket::poll_next",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0699",
+      "package": "matrix-sdk-crypto",
+      "title": "Additional unverified keys are allowed in a user identity to act as a master-signing key",
+      "date": "2026-12-17",
+      "patched_versions": [
+        ">= 0.20.1"
+      ],
+      "commit_sha": "11771510a1ccfe81dd40c3f507eb55a8f7772420",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/matrix-sdk-crypto/src/types/cross_signing/common.rs",
+          "function": "matrix_sdk_crypto::types::cross_signing::common::CrossSigningKey::ensure_single_key",
+          "change_type": "Added"
+        },
+        {
+          "file": "crates/matrix-sdk-crypto/src/types/cross_signing/master.rs",
+          "function": "matrix_sdk_crypto::types::cross_signing::master::MasterPubkey::try_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/matrix-sdk-crypto/src/types/cross_signing/self_signing.rs",
+          "function": "matrix_sdk_crypto::types::cross_signing::self_signing::SelfSigningPubkey::try_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/matrix-sdk-crypto/src/types/cross_signing/user_signing.rs",
+          "function": "matrix_sdk_crypto::types::cross_signing::user_signing::UserSigningPubkey::try_from",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0700",
+      "package": "matrix-sdk-crypto",
+      "title": "An in-progress emoji (SAS) verification can be replaced with a different one",
+      "date": "2026-12-17",
+      "patched_versions": [
+        ">= 0.20.1"
+      ],
+      "commit_sha": "e5726c9bed1edcf0f11223383653abf0cf018b86",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/matrix-sdk-crypto/src/verification/requests.rs",
+          "function": "matrix_sdk_crypto::verification::requests::receive_start",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0701",
+      "package": "matrix-sdk-crypto",
+      "title": "A malicious homeserver can inject its own master signing key during QR verification of own devices",
+      "date": "2026-12-17",
+      "patched_versions": [
+        ">= 0.20.1"
+      ],
+      "commit_sha": "1927ee1acfa746c3e82422c92d3f2d65e34c00ec",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/matrix-sdk-crypto/src/verification/qrcode.rs",
+          "function": "matrix_sdk_crypto::verification::qrcode::QrVerification::from_scan",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0702",
+      "package": "matrix-sdk-crypto",
+      "title": "Entering the recovery key may mark a homeserver-supplied cross-signing identity as verified",
+      "date": "2026-12-17",
+      "patched_versions": [
+        ">= 0.20.1"
+      ],
+      "commit_sha": "812abd9d4d23f953fe92bd6a148299980e50a8c9",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/matrix-sdk-crypto/src/store/mod.rs",
+          "function": "matrix_sdk_crypto::store::Store::import_cross_signing_keys",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0703",
+      "package": "matrix-sdk",
+      "title": "Malicious homeservers can exploit in-room verification invites to access encrypted room history",
+      "date": "2026-12-17",
+      "patched_versions": [
+        ">= 0.20.1"
+      ],
+      "commit_sha": "a9279366ad278dcce35424bf5770a253874ccbc1",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/matrix-sdk/src/encryption/identities/users.rs",
+          "function": "matrix_sdk::encryption::identities::users::UserIdentity::request_verification_impl",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/matrix-sdk/src/room/mod.rs",
+          "function": "matrix_sdk::room::Room::invite_user_by_id",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/matrix-sdk/src/room/mod.rs",
+          "function": "matrix_sdk::room::Room::invite_user_by_id_without_sharing_history",
+          "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0704",
+      "package": "matrix-sdk",
+      "title": "Messages can be sent unencrypted in a newly created encrypted room",
+      "date": "2026-12-17",
+      "patched_versions": [
+        ">= 0.20.1"
+      ],
+      "commit_sha": "fe35ad5c8d4cccb0e36cdd69b547e120b21aad4d",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/matrix-sdk/src/client/mod.rs",
+          "function": "matrix_sdk::client::Client::create_room",
           "change_type": "Modified"
         }
       ]
