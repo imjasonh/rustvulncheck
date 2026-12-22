@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1797895422",
+  "generated_at": "unix:1797942055",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -35763,6 +35763,510 @@
         {
           "file": "crates/matrix-sdk/src/client/mod.rs",
           "function": "matrix_sdk::client::Client::create_room",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0705",
+      "package": "orion",
+      "title": "Variable-time conditional-select for X25519 on some platforms",
+      "date": "2026-12-19",
+      "patched_versions": [
+        ">= 0.18.2"
+      ],
+      "commit_sha": "9aaadcc313dc24f0d3ca822f2ec3cc5e83285dcc",
+      "vulnerable_symbols": [
+        {
+          "file": "src/hazardous/ecc/x25519.rs",
+          "function": "orion::hazardous::ecc::x25519::FieldElement::conditional_swap",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0706",
+      "package": "git2",
+      "title": "Potential undefined behavior when calling DiffBinaryFile::data()",
+      "date": "2026-06-12",
+      "patched_versions": [
+        ">= 0.22.0"
+      ],
+      "commit_sha": "4938bfe1eead37906c54dbf94f769f04d610d637",
+      "vulnerable_symbols": [
+        {
+          "file": "src/diff.rs",
+          "function": "git2::diff::DiffBinaryFile::data",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0707",
+      "package": "fips204",
+      "title": "Compiler-introduced branches on secret coefficients on some targets",
+      "date": "2026-12-20",
+      "patched_versions": [
+        ">= 0.5.2"
+      ],
+      "commit_sha": "6fef3ae2655bf20bd285be68ba2b516e07c99e08",
+      "vulnerable_symbols": [
+        {
+          "file": "src/conversion.rs",
+          "function": "fips204::conversion::bit_pack",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/helpers.rs",
+          "function": "fips204::helpers::center_mod",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/helpers.rs",
+          "function": "fips204::helpers::full_reduce32",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/helpers.rs",
+          "function": "fips204::helpers::infinity_norm",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/helpers.rs",
+          "function": "fips204::helpers::neg_mask",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/high_low.rs",
+          "function": "fips204::high_low::decompose",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/high_low.rs",
+          "function": "fips204::high_low::make_hint",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0708",
+      "package": "starship",
+      "title": "Starship executes repository code during Erlang, Elixir, and Nimble version detection",
+      "date": "2026-12-19",
+      "patched_versions": [
+        ">= 1.28.1"
+      ],
+      "commit_sha": "121b0d7259c3e4ba177d97e7da24a9b1abb2f388",
+      "vulnerable_symbols": [
+        {
+          "file": "src/configs/elixir.rs",
+          "function": "starship::configs::elixir::ElixirConfig::default",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/context/mod.rs",
+          "function": "starship::context::Context::exec_cmd",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/context/mod.rs",
+          "function": "starship::context::Context::exec_cmd_in_dir",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/context/mod.rs",
+          "function": "starship::context::Context::exec_cmd_in_empty_dir",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/elixir.rs",
+          "function": "starship::modules::elixir::get_elixir_short_version",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/modules/elixir.rs",
+          "function": "starship::modules::elixir::get_elixir_version",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/elixir.rs",
+          "function": "starship::modules::elixir::module",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/erlang.rs",
+          "function": "starship::modules::erlang::get_erlang_version",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/modules/package.rs",
+          "function": "starship::modules::package::get_nimble_version",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0709",
+      "package": "rquickjs-sys",
+      "title": "`rquickjs-sys` before 0.15.0 vendors a quickjs-ng snapshot with known use-after-free bugs",
+      "date": "2026-12-21",
+      "patched_versions": [
+        ">= 0.15.0"
+      ],
+      "commit_sha": "b15a5f1acd0a1ae83ac79c8fd0315402b2cf21f2",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0710",
+      "package": "orion",
+      "title": "LLVM introduces timing-vulnerable optimizations in ML-DSA's FieldElement decompose",
+      "date": "2026-12-19",
+      "patched_versions": [
+        ">= 0.18.2"
+      ],
+      "commit_sha": "049ed2088516f1eabfe738c916ce620ca1ed151b",
+      "vulnerable_symbols": [
+        {
+          "file": "src/hazardous/dsa/ml_dsa/internal/fe.rs",
+          "function": "orion::hazardous::dsa::ml_dsa::internal::fe::FieldElement::decompose",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0711",
+      "package": "cdshealpix",
+      "title": "`MomSliceImpl::get_copy_of_overlapped_cells` reads out of bounds for a query at or before the first entry",
+      "date": "2026-11-23",
+      "patched_versions": [
+        ">= 0.10.3"
+      ],
+      "commit_sha": "1c4e1c7613ba1bfa50c69d0bc5d2dd58b045897e",
+      "vulnerable_symbols": [
+        {
+          "file": "src/nested/map/mom/impls/bslice.rs",
+          "function": "cdshealpix::nested::map::mom::impls::bslice::MomSliceImpl::get_copy_of_overlapped_cells",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/nested/map/mom/impls/zvec.rs",
+          "function": "cdshealpix::nested::map::mom::impls::zvec::MomVecImpl::get_overlapped_cells",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0712",
+      "package": "maxminddb",
+      "title": "Denial of service from excessive data expansion when decoding a crafted database",
+      "date": "2026-09-11",
+      "patched_versions": [
+        ">= 0.31.0"
+      ],
+      "commit_sha": "d00d4fe3ad26406b8c7951b1b8825995a59c3c4b",
+      "vulnerable_symbols": [
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::activate_budget",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::consume_container_header",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::count_identifier_payload",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::count_long_identifier_payload",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::count_payload",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::count_payload_at_current",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::decode_any",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::decode_any_value",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::decode_string",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::deserialize_enum",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::deserialize_fixed_size_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::deserialize_map",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::deserialize_map_impl",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::deserialize_newtype_struct",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::deserialize_seq",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::deserialize_struct",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::enter_nested",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::exit_nested",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::new_with_limit",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::read_str_as_bytes",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::reserve_container_values",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::reserve_values",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::resource_limit_error",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::size_and_type",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::skip_value_inner",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::skip_value_inner_for_verification",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::Decoder::try_read_identifier_bytes",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::EnumAccessor::newtype_variant_seed",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::MapAccessor::next_key_seed",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/decoder.rs",
+          "function": "maxminddb::decoder::is_ascii",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/decoder/verification.rs",
+          "function": "maxminddb::decoder::verification::VerificationState::charge",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/decoder/verification.rs",
+          "function": "maxminddb::decoder::verification::VerificationState::new",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/error.rs",
+          "function": "maxminddb::error::MaxMindDbError::resource_limit_at",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/error.rs",
+          "function": "maxminddb::error::MaxMindDbError::with_invalid_database_offset_base",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/error.rs",
+          "function": "maxminddb::error::format_contextual_error",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/error.rs",
+          "function": "maxminddb::error::format_decoding_error",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/geoip2.rs",
+          "function": "maxminddb::geoip2::deserialize_subdivisions",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/geoip2.rs",
+          "function": "maxminddb::geoip2::subdivisions_too_long",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/lib.rs",
+          "function": "maxminddb::fuzzing::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "maxminddb::reader::Reader::from_source",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "maxminddb::reader::Reader::verify",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "maxminddb::reader::Reader::verify_data_section",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "maxminddb::reader::Reader::verify_metadata",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/result.rs",
+          "function": "maxminddb::result::LookupResult::decode",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/result.rs",
+          "function": "maxminddb::result::LookupResult::decode_path",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/result.rs",
+          "function": "maxminddb::result::LookupResult::decode_path_relative",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/result.rs",
+          "function": "maxminddb::result::add_path_context",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/within.rs",
+          "function": "maxminddb::within::Within::is_empty_value_at",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0713",
+      "package": "trillium-client",
+      "title": "HTTP/3 alternatives are not authenticated against the origin hostname",
+      "date": "2026-12-21",
+      "patched_versions": [
+        ">= 0.8.5, < 0.9.0",
+        ">= 0.9.25"
+      ],
+      "commit_sha": "dd9eeb1487ef18add8a1e9e9b940906f18b53b63",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0714",
+      "package": "rusty_paseto",
+      "title": "rusty_paseto could skip exact claim checks when a validator used the same key",
+      "date": "2026-12-20",
+      "patched_versions": [
+        ">= 0.10.2"
+      ],
+      "commit_sha": "e1c1f9cedf57c5688891756a7604dd62ac172efa",
+      "vulnerable_symbols": [
+        {
+          "file": "src/generic/parsers/generic_parser.rs",
+          "function": "rusty_paseto::generic::parsers::generic_parser::GenericParser::check_claim",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/generic/parsers/generic_parser.rs",
+          "function": "rusty_paseto::generic::parsers::generic_parser::GenericParser::extend_check_claims",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/generic/parsers/generic_parser.rs",
+          "function": "rusty_paseto::generic::parsers::generic_parser::GenericParser::extend_validation_claims",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/generic/parsers/generic_parser.rs",
+          "function": "rusty_paseto::generic::parsers::generic_parser::GenericParser::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/generic/parsers/generic_parser.rs",
+          "function": "rusty_paseto::generic::parsers::generic_parser::GenericParser::set_validation_claim",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/generic/parsers/generic_parser.rs",
+          "function": "rusty_paseto::generic::parsers::generic_parser::GenericParser::validate_claim",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/generic/parsers/generic_parser.rs",
+          "function": "rusty_paseto::generic::parsers::generic_parser::GenericParser::validate_optional_claim",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/generic/parsers/generic_parser.rs",
+          "function": "rusty_paseto::generic::parsers::generic_parser::GenericParser::verify_claims",
           "change_type": "Modified"
         }
       ]
