@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1797942055",
+  "generated_at": "unix:1798036392",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -12332,6 +12332,18 @@
           "change_type": "Modified"
         }
       ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2024-0451",
+      "package": "perpetual",
+      "title": "Missing bounds checks and incorrect `Sync` impl in `perpetual::histogram`",
+      "date": "2024-11-30",
+      "patched_versions": [
+        ">= 2.7.1, < 3.0.0-rc.1",
+        "> 3.0.0-rc.2"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
     },
     {
       "advisory_id": "RUSTSEC-2025-0001",
@@ -36270,6 +36282,72 @@
           "change_type": "Modified"
         }
       ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0716",
+      "package": "ammonia",
+      "title": "Incorrect handling of namespaces on `set` tag leads to XSS",
+      "date": "2026-12-22",
+      "patched_versions": [
+        ">= 4.2.7",
+        ">= 4.1.11, < 4.2.0"
+      ],
+      "commit_sha": "826c224459d34363331d214edfcd45b4d3c153c2",
+      "vulnerable_symbols": [
+        {
+          "file": "src/lib.rs",
+          "function": "ammonia::Builder::adjust_node_attributes",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/lib.rs",
+          "function": "ammonia::Builder::clean_child",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/lib.rs",
+          "function": "ammonia::is_svg_animation_tag_name",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/lib.rs",
+          "function": "ammonia::is_url_attr",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0717",
+      "package": "tao",
+      "title": "Null pointer dereference if no X11 display can be opened",
+      "date": "2026-09-22",
+      "patched_versions": [
+        ">= 0.37.2"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0718",
+      "package": "croaring",
+      "title": "`Bitset::as_raw_mut` gave safe code mutable access to raw pointers",
+      "date": "2026-12-20",
+      "patched_versions": [
+        ">= 2.9.1"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0719",
+      "package": "hdf5-metno",
+      "title": "Stack buffer overflow in `Datatype::to_descriptor` when reading an enum datatype from a file",
+      "date": "2026-12-21",
+      "patched_versions": [
+        ">= 0.15.5"
+      ],
+      "commit_sha": "76739b75634c0c7450f1fe256890a4c34326e55b",
+      "vulnerable_symbols": []
     }
   ]
 }
