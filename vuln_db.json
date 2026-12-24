@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1798036392",
+  "generated_at": "unix:1798096148",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -36348,6 +36348,49 @@
       ],
       "commit_sha": "76739b75634c0c7450f1fe256890a4c34326e55b",
       "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0720",
+      "package": "etherparse",
+      "title": "Uninitialized address buffers passed to readers in `ArpPacket::read`",
+      "date": "2026-12-23",
+      "patched_versions": [
+        "^0.17.2",
+        "^0.18.4",
+        "^0.19.2",
+        "^0.20.5",
+        ">= 0.21.2"
+      ],
+      "commit_sha": "4360cc9f7379653fd414637d8d010315a4b1386f",
+      "vulnerable_symbols": [
+        {
+          "file": "etherparse/src/net/arp_packet.rs",
+          "function": "etherparse::net::arp_packet::ArpPacket::read",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0721",
+      "package": "etherparse",
+      "title": "Uninitialized or stale bytes exposed during IP fragment reassembly",
+      "date": "2026-12-23",
+      "patched_versions": [
+        "^0.16.2",
+        "^0.17.2",
+        "^0.18.4",
+        "^0.19.2",
+        "^0.20.5",
+        ">= 0.21.2"
+      ],
+      "commit_sha": "6732cd79991e785a4d733e940eff252af20a6207",
+      "vulnerable_symbols": [
+        {
+          "file": "etherparse/src/defrag/ip_defrag_buf.rs",
+          "function": "etherparse::defrag::ip_defrag_buf::IpDefragBuf::add",
+          "change_type": "Modified"
+        }
+      ]
     }
   ]
 }
