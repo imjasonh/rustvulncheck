@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1798096148",
+  "generated_at": "unix:1798390023",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -36391,6 +36391,134 @@
           "change_type": "Modified"
         }
       ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0724",
+      "package": "zbus",
+      "title": "A message with an unknown header field can cut a program off from D-Bus",
+      "date": "2026-12-26",
+      "patched_versions": [
+        ">= 6.9.0"
+      ],
+      "commit_sha": "89ab0aa37821aecc275c6e4d79ff9cd4bc3d857d",
+      "vulnerable_symbols": [
+        {
+          "file": "zbus/src/message/fields.rs",
+          "function": "zbus::message::fields::FieldVisitor::visit_seq",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/message/fields.rs",
+          "function": "zbus::message::fields::FieldsVisitor::visit_seq",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/message/mod.rs",
+          "function": "zbus::message::Message::validate_body",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/message/parser/fields.rs",
+          "function": "zbus::message::parser::fields::field",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/message/parser/fields.rs",
+          "function": "zbus::message::parser::fields::fields",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/message/parser/fields.rs",
+          "function": "zbus::message::parser::fields::invalid",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/message/parser/fields.rs",
+          "function": "zbus::message::parser::fields::known_field",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/message/parser/fields.rs",
+          "function": "zbus::message::parser::fields::padding",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/message/parser/fields.rs",
+          "function": "zbus::message::parser::fields::skip_value",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/message/parser/fields.rs",
+          "function": "zbus::message::parser::fields::skip_variant",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/message/parser/fields.rs",
+          "function": "zbus::message::parser::fields::unknown",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "zbus/src/message/parser/fields.rs",
+          "function": "zbus::message::parser::fields::unknown_field",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/message/parser/mod.rs",
+          "function": "zbus::message::parser::validate_header",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/message/parser/quick_fields.rs",
+          "function": "zbus::message::parser::quick_fields::Field::code",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/message/parser/quick_fields.rs",
+          "function": "zbus::message::parser::quick_fields::QuickFields::accumulate",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/message/parser/quick_fields.rs",
+          "function": "zbus::message::parser::quick_fields::QuickFields::unknown",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/message/parser/tests.rs",
+          "function": "zbus::message::parser::tests::assert_same",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/message/parser/tests.rs",
+          "function": "zbus::message::parser::tests::canonical_fields",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/message/parser/tests.rs",
+          "function": "zbus::message::parser::tests::headers",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/message/parser/tests.rs",
+          "function": "zbus::message::parser::tests::is_valid",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/wire/dbus/de.rs",
+          "function": "zbus::wire::dbus::de::Deserializer::deserialize_option",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0725",
+      "package": "z3",
+      "title": "Use-after-free when objects from two contexts are mixed",
+      "date": "2026-12-23",
+      "patched_versions": [
+        ">= 0.25.1"
+      ],
+      "commit_sha": "1beb0e9e71effe29458fe1a5f21422326f3bac0b",
+      "vulnerable_symbols": []
     }
   ]
 }
