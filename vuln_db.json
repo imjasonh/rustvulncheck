@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1798539398",
+  "generated_at": "unix:1798568888",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -36600,6 +36600,370 @@
       ],
       "commit_sha": null,
       "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0730",
+      "package": "tiny_http",
+      "title": "HTTP request smuggling because the value of `Transfer-Encoding` is ignored",
+      "date": "2026-07-26",
+      "patched_versions": [
+        ">= 0.12.2"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0731",
+      "package": "libgit2-sys",
+      "title": "Heap buffer over-read in `git_submodule_lookup` for a name made only of `/`",
+      "date": "2026-11-05",
+      "patched_versions": [
+        ">= 0.18.9"
+      ],
+      "commit_sha": "4408d6ece087fed8261da273829c4469b3c7eb57",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0733",
+      "package": "eventsource-stream",
+      "title": "Panic when a stream starts with a UTF-8 byte order mark",
+      "date": "2026-01-25",
+      "patched_versions": [],
+      "commit_sha": "db45a3713cc45e585302237d6937f528eb42d320",
+      "vulnerable_symbols": [
+        {
+          "file": "src/event_stream.rs",
+          "function": "eventsource_stream::event_stream::EventStream::poll_next",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0734",
+      "package": "rar",
+      "title": "Path traversal in `Archive::extract_all`",
+      "date": "2026-12-28",
+      "patched_versions": [
+        ">= 0.6.0"
+      ],
+      "commit_sha": "08930eb78b71a6ee2120bcac112322bbbe121d30",
+      "vulnerable_symbols": [
+        {
+          "file": "src/aes_reader.rs",
+          "function": "rar::aes_reader::FileKeys::derive",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/aes_reader.rs",
+          "function": "rar::aes_reader::FileKeys::password_matches",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/aes_reader.rs",
+          "function": "rar::aes_reader::FileKeys::tweak_crc",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/aes_reader.rs",
+          "function": "rar::aes_reader::RarAesReader::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/aes_reader.rs",
+          "function": "rar::aes_reader::RarAesReader::read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/aes_reader.rs",
+          "function": "rar::aes_reader::generate_key",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "src/compression/bit_reader.rs",
+          "function": "rar::compression::bit_reader::BitReader::align",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/bit_reader.rs",
+          "function": "rar::compression::bit_reader::BitReader::ensure",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/bit_reader.rs",
+          "function": "rar::compression::bit_reader::BitReader::new",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/bit_reader.rs",
+          "function": "rar::compression::bit_reader::BitReader::peek16",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/bit_reader.rs",
+          "function": "rar::compression::bit_reader::BitReader::peek32",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/bit_reader.rs",
+          "function": "rar::compression::bit_reader::BitReader::position",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/bit_reader.rs",
+          "function": "rar::compression::bit_reader::BitReader::read_bits",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/bit_reader.rs",
+          "function": "rar::compression::bit_reader::BitReader::skip",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/filter.rs",
+          "function": "rar::compression::filter::FilterKind::apply",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/filter.rs",
+          "function": "rar::compression::filter::arm",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/filter.rs",
+          "function": "rar::compression::filter::delta",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/filter.rs",
+          "function": "rar::compression::filter::x86",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/huffman.rs",
+          "function": "rar::compression::huffman::HuffmanTable::decode",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/huffman.rs",
+          "function": "rar::compression::huffman::HuffmanTable::new",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/huffman.rs",
+          "function": "rar::compression::huffman::HuffmanTable::symbol",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/mod.rs",
+          "function": "rar::compression::CompressionReader::into_solid_state",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/mod.rs",
+          "function": "rar::compression::CompressionReader::new",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/mod.rs",
+          "function": "rar::compression::CompressionReader::read",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::Unpack5::copy_match",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::Unpack5::decode",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::Unpack5::emit",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::Unpack5::fill",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::Unpack5::flush_ready",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::Unpack5::grow_window",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::Unpack5::new",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::Unpack5::put",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::Unpack5::read",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::Unpack5::read_block_header",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::Unpack5::start_file",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::corrupt",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::length_bonus",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::read_distance",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::read_filter",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::read_filter_number",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::read_symbol",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::read_tables",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::resize_window",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::slot_to_length",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/compression/unpack5.rs",
+          "function": "rar::compression::unpack5::window_size",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/extra_block.rs",
+          "function": "rar::extra_block::ExtraAreaBlock::parse",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/extra_block.rs",
+          "function": "rar::extra_block::FileEncryptionBlock::parse",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/extra_block.rs",
+          "function": "rar::extra_block::FileTimeBlock::parse_timestamp",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/extractor.rs",
+          "function": "rar::extractor::continue_data_next_file",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/extractor.rs",
+          "function": "rar::extractor::extract",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/extractor.rs",
+          "function": "rar::extractor::extract_file",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/extractor.rs",
+          "function": "rar::extractor::next_volume_name",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/file_block.rs",
+          "function": "rar::file_block::Compression::dictionary_size",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/file_block.rs",
+          "function": "rar::file_block::Compression::get_directonary",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/file_block.rs",
+          "function": "rar::file_block::Compression::parse",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/file_block.rs",
+          "function": "rar::file_block::FileBlock::parse",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/file_writer.rs",
+          "function": "rar::file_writer::FileWriter::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/file_writer.rs",
+          "function": "rar::file_writer::output_path",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/lib.rs",
+          "function": "rar::Archive::extract_all",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/lib.rs",
+          "function": "rar::Archive::from_bytes",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/sig_block.rs",
+          "function": "rar::sig_block::rar4_signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/sig_block.rs",
+          "function": "rar::sig_block::rar5_signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/sig_block.rs",
+          "function": "rar::sig_block::rar_signature",
+          "change_type": "Modified"
+        }
+      ]
     }
   ]
 }
