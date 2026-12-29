@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1798512277",
+  "generated_at": "unix:1798539398",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -36588,6 +36588,17 @@
         ">= 0.11.0"
       ],
       "commit_sha": "12667cf77164d309f758984cd8c881ee8b467948",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0729",
+      "package": "tiny_http",
+      "title": "HTTP header injection because CR and LF are accepted in header values",
+      "date": "2026-07-26",
+      "patched_versions": [
+        ">= 0.12.2"
+      ],
+      "commit_sha": null,
       "vulnerable_symbols": []
     }
   ]
