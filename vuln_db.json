@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1798390023",
+  "generated_at": "unix:1798512277",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -36518,6 +36518,76 @@
         ">= 0.25.1"
       ],
       "commit_sha": "1beb0e9e71effe29458fe1a5f21422326f3bac0b",
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0726",
+      "package": "wsts",
+      "title": "Coordinators accept DKG commitments for parties the sender does not own",
+      "date": "2026-12-28",
+      "patched_versions": [
+        ">= 15.1.0"
+      ],
+      "commit_sha": "c21ca1b847260867d5d65ab256d0247a293b7956",
+      "vulnerable_symbols": [
+        {
+          "file": "src/state_machine/coordinator/fire.rs",
+          "function": "wsts::state_machine::coordinator::fire::Coordinator::gather_public_shares",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/state_machine/coordinator/frost.rs",
+          "function": "wsts::state_machine::coordinator::frost::Coordinator::gather_public_shares",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/v1.rs",
+          "function": "wsts::v1::Aggregator::signer_owns_party",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/v2.rs",
+          "function": "wsts::v2::Aggregator::signer_owns_party",
+          "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0727",
+      "package": "wsts",
+      "title": "FIRE coordinator can report a different key than the one its signers hold",
+      "date": "2026-12-28",
+      "patched_versions": [
+        ">= 15.1.0"
+      ],
+      "commit_sha": "ee9553462c12bf461479330b5e07fb5ea1a009d8",
+      "vulnerable_symbols": [
+        {
+          "file": "src/state_machine/coordinator/fire.rs",
+          "function": "wsts::state_machine::coordinator::fire::Coordinator::dkg_end_gathered",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/state_machine/coordinator/fire.rs",
+          "function": "wsts::state_machine::coordinator::fire::Coordinator::gather_public_shares",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/state_machine/coordinator/frost.rs",
+          "function": "wsts::state_machine::coordinator::frost::Coordinator::gather_public_shares",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0728",
+      "package": "zlink",
+      "title": "Clients can stop a Varlink service, or keep its other clients waiting",
+      "date": "2026-12-27",
+      "patched_versions": [
+        ">= 0.11.0"
+      ],
+      "commit_sha": "12667cf77164d309f758984cd8c881ee8b467948",
       "vulnerable_symbols": []
     }
   ]
