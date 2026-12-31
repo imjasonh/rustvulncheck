@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1798637045",
+  "generated_at": "unix:1798736141",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -37898,6 +37898,102 @@
       "patched_versions": [],
       "commit_sha": null,
       "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0747",
+      "package": "fulgur",
+      "title": "Named strings could exhaust memory during rendering",
+      "date": "2026-07-05",
+      "patched_versions": [
+        ">= 0.29.0"
+      ],
+      "commit_sha": "9248fbfd91a2ba8fc3dbd9e44ba681f52ed1ecd0",
+      "vulnerable_symbols": [
+        {
+          "file": "crates/fulgur/src/blitz_adapter.rs",
+          "function": "fulgur::blitz_adapter::StringSetPass::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/fulgur/src/blitz_adapter.rs",
+          "function": "fulgur::blitz_adapter::StringSetPass::walk_tree",
+          "change_type": "Modified"
+        },
+        {
+          "file": "crates/fulgur/src/blitz_adapter.rs",
+          "function": "fulgur::blitz_adapter::resolve_string_set_values",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0748",
+      "package": "falcon-rust",
+      "title": "The Gaussian sampler used insufficient precision",
+      "date": "2026-07-12",
+      "patched_versions": [
+        ">= 0.2.0"
+      ],
+      "commit_sha": "930d766256f9d67ec9b6d437557286cf47f042ca",
+      "vulnerable_symbols": [
+        {
+          "file": "falcon-rust/src/fixed_point.rs",
+          "function": "falcon_rust::fixed_point::FixedPoint128::from",
+          "change_type": "Added"
+        },
+        {
+          "file": "falcon-rust/src/samplerz.rs",
+          "function": "falcon_rust::samplerz::approx_exp",
+          "change_type": "Modified"
+        },
+        {
+          "file": "falcon-rust/src/samplerz.rs",
+          "function": "falcon_rust::samplerz::ber_exp",
+          "change_type": "Modified"
+        },
+        {
+          "file": "falcon-rust/src/samplerz.rs",
+          "function": "falcon_rust::samplerz::sampler_z",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0749",
+      "package": "snark-verifier",
+      "title": "The EVM verifier accepted noncanonical accumulator limbs",
+      "date": "2026-06-26",
+      "patched_versions": [
+        ">= 0.2.6"
+      ],
+      "commit_sha": "d6aaf66d4706f5317cf61d5dbe00c14e7fbdbb70",
+      "vulnerable_symbols": [
+        {
+          "file": "snark-verifier/src/loader/evm/loader.rs",
+          "function": "snark_verifier::loader::evm::loader::EvmLoader::ec_point_from_limbs",
+          "change_type": "Modified"
+        },
+        {
+          "file": "snark-verifier/src/loader/evm/loader.rs",
+          "function": "snark_verifier::loader::evm::loader::limb_bound_check_code",
+          "change_type": "Added"
+        },
+        {
+          "file": "snark-verifier/src/pcs/kzg/accumulator.rs",
+          "function": "snark_verifier::pcs::kzg::accumulator::evm::LimbsEncoding::from_repr",
+          "change_type": "Modified"
+        },
+        {
+          "file": "snark-verifier/src/pcs/kzg/accumulator.rs",
+          "function": "snark_verifier::pcs::kzg::accumulator::native::LimbsEncoding::from_repr",
+          "change_type": "Modified"
+        },
+        {
+          "file": "snark-verifier/src/pcs/kzg/accumulator.rs",
+          "function": "snark_verifier::pcs::kzg::accumulator::native::fe_from_limbs_checked",
+          "change_type": "Added"
+        }
+      ]
     }
   ]
 }
