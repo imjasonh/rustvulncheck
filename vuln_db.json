@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1798804838",
+  "generated_at": "unix:1798831489",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -39220,6 +39220,30 @@
           "change_type": "Modified"
         }
       ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0757",
+      "package": "rootcause",
+      "title": "Covariant report and attachment types allow type confusion",
+      "date": "2026-12-27",
+      "patched_versions": [
+        ">= 0.13.1",
+        "< 0.13.0, >= 0.12.2"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0758",
+      "package": "rootcause",
+      "title": "Data race in `Report::try_into_mutable`",
+      "date": "2026-12-27",
+      "patched_versions": [
+        ">= 0.13.1",
+        "< 0.13.0, >= 0.12.2"
+      ],
+      "commit_sha": null,
+      "vulnerable_symbols": []
     }
   ]
 }
