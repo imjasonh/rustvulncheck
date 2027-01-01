@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1798736141",
+  "generated_at": "unix:1798774035",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -37991,6 +37991,821 @@
         {
           "file": "snark-verifier/src/pcs/kzg/accumulator.rs",
           "function": "snark_verifier::pcs::kzg::accumulator::native::fe_from_limbs_checked",
+          "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0751",
+      "package": "zgvariant",
+      "title": "Untrusted data can use up memory, overflow the stack or cause a panic",
+      "date": "2026-12-31",
+      "patched_versions": [
+        ">= 2.1.0"
+      ],
+      "commit_sha": "e6c58af28f16ba93683ebceefa7b7b49d2da4e90",
+      "vulnerable_symbols": [
+        {
+          "file": "zgvariant/src/array.rs",
+          "function": "zgvariant::array::Array::append",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/array.rs",
+          "function": "zgvariant::array::Array::element_signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/array.rs",
+          "function": "zgvariant::array::Array::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/array.rs",
+          "function": "zgvariant::array::Array::new_full_signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/array.rs",
+          "function": "zgvariant::array::Array::signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/array.rs",
+          "function": "zgvariant::array::ArraySeed::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/array.rs",
+          "function": "zgvariant::array::ArraySeed::signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/array.rs",
+          "function": "zgvariant::array::ArrayVisitor::visit_seq",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/as_variant/deserialize.rs",
+          "function": "zgvariant::as_variant::deserialize::DeserializeValueVisitor::visit_map",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/de.rs",
+          "function": "zgvariant::de::ValueDeserializer::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/de.rs",
+          "function": "zgvariant::de::ValueDeserializer::next_element_seed",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/dict.rs",
+          "function": "zgvariant::dict::Dict::append",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/dict.rs",
+          "function": "zgvariant::dict::Dict::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/dict.rs",
+          "function": "zgvariant::dict::Dict::new_full_signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/maybe.rs",
+          "function": "zgvariant::maybe::Maybe::from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/maybe.rs",
+          "function": "zgvariant::maybe::Maybe::just",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/maybe.rs",
+          "function": "zgvariant::maybe::Maybe::just_full_signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/maybe.rs",
+          "function": "zgvariant::maybe::Maybe::nothing",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/maybe.rs",
+          "function": "zgvariant::maybe::Maybe::nothing_full_signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/owned_variant.rs",
+          "function": "zgvariant::owned_variant::OwnedVariant::deserialize",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/ser.rs",
+          "function": "zgvariant::ser::Serializer::serialize_str",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/ser.rs",
+          "function": "zgvariant::ser::SerializerCommon::write_all",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SharedSignature::as_ref",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SharedSignature::cmp",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SharedSignature::deref",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SharedSignature::eq",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SharedSignature::fmt",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SharedSignature::from",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SharedSignature::from_static",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SharedSignature::hash",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SharedSignature::new",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SharedSignature::partial_cmp",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SignatureRef::deref",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SignatureRef::element",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SignatureRef::entry",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SignatureRef::field",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::SignatureRef::optional",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/shared_signature.rs",
+          "function": "zgvariant::shared_signature::basic",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/signature.rs",
+          "function": "zgvariant::signature::variant_signature",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::OwnedStructureSeed::deserialize",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::OwnedStructureSeed::signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::Structure::deserializer_for_signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::Structure::signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::Structure::try_to_owned",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::StructureBuilder::build",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::StructureBuilder::build_with_signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::StructureBuilder::with_capacity",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::StructureSeed::new_unchecked",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::StructureSeed::signature",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::StructureSeed::try_from",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/structure.rs",
+          "function": "zgvariant::structure::StructureVisitor::visit_seq",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::Field::deserialize",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::FieldVisitor::expecting",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::FieldVisitor::visit_bytes",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::FieldVisitor::visit_str",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::FieldVisitor::visit_u64",
+          "change_type": "Added"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::SignatureSeed::visit_array",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::SignatureSeed::visit_struct",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::ValueSeed::deserialize",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::ValueSeed::expecting",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::ValueSeed::visit_map",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::ValueSeed::visit_none",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::ValueSeed::visit_seq",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::ValueSeed::visit_some",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::ValueVisitor::visit_map",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::ValueVisitor::visit_seq",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zgvariant/src/variant.rs",
+          "function": "zgvariant::variant::Variant::new",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0752",
+      "package": "zbus",
+      "title": "A deadlock can stop a D-Bus service from answering calls",
+      "date": "2026-12-31",
+      "patched_versions": [
+        "^5.19.3",
+        ">= 6.12.0"
+      ],
+      "commit_sha": "0bcb837d306e4cdf011b41c30339d90cc29a3bbb",
+      "vulnerable_symbols": [
+        {
+          "file": "zbus/src/connection/handover/mod.rs",
+          "function": "zbus::connection::handover::Connection::save_states",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/connection/mod.rs",
+          "function": "zbus::connection::Connection::emit_signal",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/connection/mod.rs",
+          "function": "zbus::connection::Connection::send_signal",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/connection/mod.rs",
+          "function": "zbus::connection::is_properties_changed",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/fdo/introspectable.rs",
+          "function": "zbus::fdo::introspectable::Introspectable::introspect",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/fdo/object_manager.rs",
+          "function": "zbus::fdo::object_manager::ObjectManager::get_managed_objects",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/fdo/properties.rs",
+          "function": "zbus::fdo::properties::Properties::get",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/fdo/properties.rs",
+          "function": "zbus::fdo::properties::Properties::get_all",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/fdo/properties.rs",
+          "function": "zbus::fdo::properties::Properties::set",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/fdo/properties.rs",
+          "function": "zbus::fdo::properties::replaced_too_often",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/interface/mod.rs",
+          "function": "zbus::object_server::interface::ArcInterface::eq",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/interface/mod.rs",
+          "function": "zbus::object_server::interface::ArcInterface::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/managed_objects.rs",
+          "function": "zbus::object_server::managed_objects::ObjectServer::managed_objects",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/managed_objects.rs",
+          "function": "zbus::object_server::managed_objects::ObjectServer::read_objects",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::add_interface_with",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::dispatch_method_call_try",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::emit_interfaces_added",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::emit_manager_signals",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::interface",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::interface_at",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::remove_named",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::root",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::root_mut",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::send_properties_changed",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/mod.rs",
+          "function": "zbus::object_server::ObjectServer::turn",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/node.rs",
+          "function": "zbus::object_server::node::Introspection::into_xml",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/node.rs",
+          "function": "zbus::object_server::node::ManagerSignal::added",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/node.rs",
+          "function": "zbus::object_server::node::Node::added_signals",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/node.rs",
+          "function": "zbus::object_server::node::Node::get_managed_objects",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "zbus/src/object_server/node.rs",
+          "function": "zbus::object_server::node::Node::introspect",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/node.rs",
+          "function": "zbus::object_server::node::Node::introspect_to_writer",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "zbus/src/object_server/node.rs",
+          "function": "zbus::object_server::node::Node::introspection",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/node.rs",
+          "function": "zbus::object_server::node::Node::managed_objects",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/node.rs",
+          "function": "zbus::object_server::node::Node::objects_below",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/node.rs",
+          "function": "zbus::object_server::node::Node::paths_below",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/node.rs",
+          "function": "zbus::object_server::node::properties",
+          "change_type": "Deleted"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Change::values",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Record::apply_to",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Record::forget_changes",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Record::lock",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Records::all",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Records::current",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Records::interface_added",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Records::interface_removed",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Records::interface_reported",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Records::lock",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Records::managed_objects",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Records::properties_changed",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Records::record",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Records::start",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::Scope::contains",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::key",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/records.rs",
+          "function": "zbus::object_server::records::recorded",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/signal_emitter.rs",
+          "function": "zbus::object_server::signal_emitter::SignalEmitter::clone",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/signal_emitter.rs",
+          "function": "zbus::object_server::signal_emitter::SignalEmitter::emit",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/signal_emitter.rs",
+          "function": "zbus::object_server::signal_emitter::SignalEmitter::from_parts",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/signal_emitter.rs",
+          "function": "zbus::object_server::signal_emitter::SignalEmitter::into_owned",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/signal_emitter.rs",
+          "function": "zbus::object_server::signal_emitter::SignalEmitter::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/signal_emitter.rs",
+          "function": "zbus::object_server::signal_emitter::SignalEmitter::only_for",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/signal_emitter.rs",
+          "function": "zbus::object_server::signal_emitter::SignalEmitter::send",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/signal_emitter.rs",
+          "function": "zbus::object_server::signal_emitter::SignalEmitter::to_owned",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Clock::level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Clock::set_level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Contradicted::level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Counter::level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Dial::level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Dial::set_level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Fleeting::value",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Gauge::level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Gauge::set_level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Leaving::drop",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Mirror::level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Nesting::set_value",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Nesting::value",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Restless::level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Slider::level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::Slider::set_level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::answered",
+          "change_type": "Modified"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::dial_scope",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::dial_with",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::emit_level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::managed_objects",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::next_reply",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::read_by_client",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::serve",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::set",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::signals",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::with_full_socket",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/object_server/tests.rs",
+          "function": "zbus::object_server::tests::with_level",
+          "change_type": "Added"
+        },
+        {
+          "file": "zbus/src/runtime/locks.rs",
+          "function": "zbus::runtime::locks::lock_owned",
           "change_type": "Added"
         }
       ]
