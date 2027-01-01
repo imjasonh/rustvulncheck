@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1798774035",
+  "generated_at": "unix:1798804838",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -38807,6 +38807,417 @@
           "file": "zbus/src/runtime/locks.rs",
           "function": "zbus::runtime::locks::lock_owned",
           "change_type": "Added"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0753",
+      "package": "asar",
+      "title": "Crafted archives can write and read files outside the intended folder",
+      "date": "2026-12-31",
+      "patched_versions": [
+        ">= 0.3.1"
+      ],
+      "commit_sha": "fb108b979ce1b53aae6ae57d2772e9bc63285ccb",
+      "vulnerable_symbols": [
+        {
+          "file": "src/app/extract.rs",
+          "function": "asar::app::extract::extract",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/app/extract.rs",
+          "function": "asar::app::extract::link_target",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/app/extract.rs",
+          "function": "asar::app::extract::remove_old",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/app/extract_file.rs",
+          "function": "asar::app::extract_file::extract_file",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/app/list.rs",
+          "function": "asar::app::list::list",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/app/list.rs",
+          "function": "asar::app::list::printable",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/app/pack.rs",
+          "function": "asar::app::pack::pack",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/error.rs",
+          "function": "asar::error::invalid_path",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::Header::read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::Header::try_from",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::is_plain_name",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::sorted",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/main.rs",
+          "function": "asar::main::main",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::AsarFile::executable",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::AsarFile::is_missing",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::AsarReader::read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::check_integrity",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::read_unpacked",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::recursive_read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::add_from_reader",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::default",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::free_path",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::write_file_impl",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::write_symlink",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0754",
+      "package": "asar",
+      "title": "Links in crafted archives can lead outside the destination folder",
+      "date": "2026-12-31",
+      "patched_versions": [
+        ">= 0.3.1"
+      ],
+      "commit_sha": "fb108b979ce1b53aae6ae57d2772e9bc63285ccb",
+      "vulnerable_symbols": [
+        {
+          "file": "src/app/extract.rs",
+          "function": "asar::app::extract::extract",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/app/extract.rs",
+          "function": "asar::app::extract::link_target",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/app/extract.rs",
+          "function": "asar::app::extract::remove_old",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/app/extract_file.rs",
+          "function": "asar::app::extract_file::extract_file",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/app/list.rs",
+          "function": "asar::app::list::list",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/app/list.rs",
+          "function": "asar::app::list::printable",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/app/pack.rs",
+          "function": "asar::app::pack::pack",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/error.rs",
+          "function": "asar::error::invalid_path",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::Header::read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::Header::try_from",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::is_plain_name",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::sorted",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/main.rs",
+          "function": "asar::main::main",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::AsarFile::executable",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::AsarFile::is_missing",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::AsarReader::read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::check_integrity",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::read_unpacked",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::recursive_read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::add_from_reader",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::default",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::free_path",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::write_file_impl",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::write_symlink",
+          "change_type": "Modified"
+        }
+      ]
+    },
+    {
+      "advisory_id": "RUSTSEC-2026-0755",
+      "package": "asar",
+      "title": "Crafted archives can crash the program or use up all memory",
+      "date": "2026-12-31",
+      "patched_versions": [
+        ">= 0.3.1"
+      ],
+      "commit_sha": "fb108b979ce1b53aae6ae57d2772e9bc63285ccb",
+      "vulnerable_symbols": [
+        {
+          "file": "src/app/extract.rs",
+          "function": "asar::app::extract::extract",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/app/extract.rs",
+          "function": "asar::app::extract::link_target",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/app/extract.rs",
+          "function": "asar::app::extract::remove_old",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/app/extract_file.rs",
+          "function": "asar::app::extract_file::extract_file",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/app/list.rs",
+          "function": "asar::app::list::list",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/app/list.rs",
+          "function": "asar::app::list::printable",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/app/pack.rs",
+          "function": "asar::app::pack::pack",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/error.rs",
+          "function": "asar::error::invalid_path",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::Header::read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::Header::try_from",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::is_plain_name",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/header.rs",
+          "function": "asar::header::sorted",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/main.rs",
+          "function": "asar::main::main",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::AsarFile::executable",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::AsarFile::is_missing",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::AsarReader::read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::check_integrity",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::read_unpacked",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/reader.rs",
+          "function": "asar::reader::recursive_read",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::add_from_reader",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::default",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::free_path",
+          "change_type": "Added"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::new",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::write_file_impl",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/writer.rs",
+          "function": "asar::writer::AsarWriter::write_symlink",
+          "change_type": "Modified"
         }
       ]
     }
