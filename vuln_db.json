@@ -1,5 +1,5 @@
 {
-  "generated_at": "unix:1798831489",
+  "generated_at": "unix:1798851732",
   "entries": [
     {
       "advisory_id": "RUSTSEC-0000-0000",
@@ -39244,6 +39244,28 @@
       ],
       "commit_sha": null,
       "vulnerable_symbols": []
+    },
+    {
+      "advisory_id": "RUSTSEC-2027-0001",
+      "package": "paypal-rs",
+      "title": "Unescaped ids let untrusted input change the PayPal endpoint of a request",
+      "date": "2027-01-01",
+      "patched_versions": [
+        ">= 0.5.1"
+      ],
+      "commit_sha": "70e0e4de7d868ecaeddd7df5f4b43abbfe022ab4",
+      "vulnerable_symbols": [
+        {
+          "file": "src/api/invoice.rs",
+          "function": "paypal_rs::api::invoice::UpdateInvoice::relative_path",
+          "change_type": "Modified"
+        },
+        {
+          "file": "src/endpoint.rs",
+          "function": "paypal_rs::endpoint::path_segment",
+          "change_type": "Added"
+        }
+      ]
     }
   ]
 }
